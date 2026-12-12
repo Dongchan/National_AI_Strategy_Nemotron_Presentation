@@ -1,0 +1,70 @@
+/* =========================================================================
+   theme.css: 덱의 "옷". 색과 글꼴은 여기에만 적습니다.
+   deck.css 와 slides.css 는 var(--이름) 만 쓰고, 색 값(#... rgb...)을 직접 적지 않습니다.
+
+   기본 테마 = 팔레트 C (흰 바탕 · 슬레이트 잉크 · 틸 한 계열) + KoPub 돋움 Bold / Medium.
+   출처: KLEI AI 특강 덱 디자인 사양 v1.1 (2026-10-17) §2 색 · §3 서체. 값은 그 사양과 같습니다.
+
+   쓰는 규칙 (사양 §2 · §6)
+   - 강조색은 틸 한 계열. 한 장에 강조 요소는 1~2곳
+   - --accent 는 선 · 큰 숫자 · 도형처럼 큰 요소에만. 작은 글자에는 --accent-ink
+   - 어두운 바탕의 장, 그라데이션, 색 있는 그림자는 쓰지 않음
+   ========================================================================= */
+
+/* ---------- 글꼴 ----------
+   KoPub 돋움 Medium(500) · Bold(700). Light 는 쓰지 않음.
+   파일은 KoPub Dotum TTF 를 woff2 로 바꾼 것 (무료 공개 서체. 저작권: 한국출판인회의 · 문화체육관광부).
+   설치된 서체의 실제 이름은 띄어쓰기 없는 KoPubDotum 이라 둘 다 적어 둠. */
+@font-face { font-family: "KoPubDeck"; src: url("../fonts/KoPubDotum-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "KoPubDeck"; src: url("../fonts/KoPubDotum-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+
+:root {
+  /* ---------- 색 (괄호 안은 흰 바탕과의 대비) ---------- */
+  --bg: #FFFFFF;            /* 바탕 */
+  --ink: #202D3A;           /* 제목 · 상자 제목 · 큰 글자 (14.0) */
+  --fg: #313A43;            /* 본문 · 핵심 문장 (11.6) */
+  --soft: #313A43;          /* 상자 안 보조 글 (본문과 같은 색, 크기로만 구분) */
+  --muted: #5B6A72;         /* 출처 · 쪽 번호 · 캡션 (5.6) */
+  --accent: #00928F;        /* 강조: 선 · 큰 숫자 · 도형 (3.8, 작은 글자 금지) */
+  --accent-ink: #006C6A;    /* 강조: 작은 글자 (6.3) */
+  --on-accent: #FFFFFF;     /* 강조색 면 위 글자 */
+  --trk-on: #365F6B;        /* 구간 표시줄: 지금 구간 */
+  --trk-off: #5C6C6F;       /* 구간 표시줄: 나머지 */
+  --rule: #D2DBDC;          /* 가는 구분선 */
+  --panel: #F2F7F8;         /* 면 상자 바탕 */
+  --card-line: #E6E8EC;     /* 그림자 카드의 1px 실선 */
+  --shadow-1: rgba(17, 24, 39, .06);
+  --shadow-2: rgba(17, 24, 39, .08);
+  --warn: #8A1F1F;          /* 오류 · 경고 표시 */
+  --s1: #202D3A; --s2: #00928F; --s3: #4F606D; --s4: #B1B9BE;   /* 차트 계열 (s4 는 면 채움 전용) */
+
+  /* ---------- 움직이는 그림의 켜짐 · 꺼짐 (단위 격자 .units, 움직이는 점 .tok) ----------
+     글자 강조(--accent)보다 짙은 틸과 옅은 회색. 둘 사이의 대비 3.8 이라 켜진 칸이 한눈에 갈린다
+     프로젝터에서 꺼진 칸이 바탕에 묻히면 --fig-off 를 #C5CDD2 로 올린다 */
+  --fig-on: #00767A;        /* 켜진 칸 · 움직이는 점 (5.4). 이 면 위의 글자는 --on-accent */
+  --fig-off: #D3DADE;       /* 꺼진 칸 (1.4, 모양 채움 전용. 글자와 선에는 쓰지 않음) */
+
+  /* ---------- 이 덱의 두 자료 (실제 조사 · 시뮬레이션) ----------
+     두 자료를 나란히 놓는 그림에서만 쓴다. 실제 조사 = 잉크, 시뮬레이션 = 틸. 덱 전체에서 바꾸지 않는다 */
+  --real: #202D3A;          /* 실제 조사: 막대 · 선 · 점 */
+  --sim: #00928F;           /* 시뮬레이션: 막대 · 선 · 점 (작은 글자에는 --sim-ink) */
+  --sim-ink: #006C6A;       /* 시뮬레이션: 작은 글자 */
+
+  /* ---------- 옅은 판 (.alt): 바탕만 면 상자 색으로. 어두운 판은 두지 않음 ---------- */
+  --alt-bg: #F2F7F8;
+  --alt-panel: #FFFFFF;
+
+  /* ---------- 글꼴 ---------- */
+  --f-title: "KoPubDeck", "KoPubDotum", "KoPub Dotum", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --f-body: "KoPubDeck", "KoPubDotum", "KoPub Dotum", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --f-label: "KoPubDeck", "KoPubDotum", "KoPub Dotum", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --f-mono: Consolas, "D2Coding", "JetBrains Mono", monospace;   /* 한글이 든 지시문은 .code.prompt 로 본문 글꼴 */
+  --w-title: 700;
+  --ls-title: 0;
+
+  /* ---------- 모서리 ---------- */
+  --radius: 15px;           /* 그림자 카드 · 그림 */
+  --radius-sm: 12px;        /* 면 상자 · 코드 */
+}

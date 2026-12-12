@@ -1,0 +1,385 @@
+/* =========================================================================
+   deck.css: 덱의 "뼈대". 덱마다 고치지 않습니다.
+     색·글꼴         → theme.css
+     장마다 다른 그림 → slides.css (장 클래스 .sNN 아래에만 적기)
+
+   무대는 1920×1080 고정이고, deck.js 가 창 크기에 맞춰 통째로 축소합니다.
+   크기는 1280 기준 사양(제목 44 · 핵심 26 · 본문 24 · 보조 20 · 표시줄 16)에 1.5 를 곱한 값입니다.
+
+   상자 규칙: 상자는 "그림자 카드"(.card .sh) 아니면 "면 상자"(.panel) 둘 중 하나.
+             눈에 띄는 테두리, 왼쪽 띠, 그라데이션, 알약 모양 꼬리표는 두지 않습니다.
+   ========================================================================= */
+
+:root {
+  --side: 96px;         /* 좌우 여백 */
+  --top: 60px;          /* 위 여백 = 구간 표시줄 위치 */
+  --title-top: 114px;   /* 제목 줄 (한 줄, 66px) */
+  --title-h: 84px;
+  --key-top: 213px;     /* 핵심 문장 (한 줄, 39px) */
+  --body-top: 300px;    /* 본문 영역: 300 ~ 960. 핵심 문장이 없으면 228 ~ 960 */
+  --body-h: 660px;
+  --foot-y: 980px;      /* 이 아래는 출처 줄과 쪽 번호 자리 */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: #000; overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; touch-action: pinch-zoom; }
+
+/* fixed 로 두어야 1920px 무대가 휴대폰의 문서 폭을 넓히지 않음 */
+#deck { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+
+.slide {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; display: none;
+  background: var(--bg); color: var(--fg);
+  font: 500 36px/1.45 var(--f-body);
+  word-break: keep-all; overflow-wrap: anywhere; line-break: strict;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+.slide.on { display: block; }
+.slide :where(h1, h2, h3, p, ul, ol, li, figure, figcaption, pre, blockquote, table) { margin: 0; padding: 0; }
+.slide :where(ul, ol) { list-style: none; }
+.slide :where(img, video, svg) { display: block; }
+.slide :where(b, strong) { font-weight: 700; }
+.slide .notes { display: none !important; }   /* 대본은 화면에 안 보임 (N 키 패널에서만) */
+
+/* 옅은 판: 바탕을 면 상자 색으로, 면 상자는 흰색으로 */
+.slide.alt { --bg: var(--alt-bg); --panel: var(--alt-panel); }
+
+/* ---------- 글자 강조 ---------- */
+.slide em { font-style: normal; font-weight: 700; color: var(--accent-ink); }
+.slide u { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .07em; text-underline-offset: .2em; }
+.slide mark { background: none; color: var(--ink); font-weight: 700; }
+.kicker { font-size: 30px; line-height: 1.45; color: var(--accent-ink); white-space: nowrap; }
+.muted { color: var(--muted); }
+.nowrap { white-space: nowrap; }
+
+/* ---------- 틀: 구간 표시줄 · 쪽 번호 (deck.js 가 붙임) · 출처 줄 ---------- */
+.tracker { position: absolute; left: var(--side); right: var(--side); top: var(--top); height: 36px; font-size: 24px; line-height: 36px; color: var(--trk-off); white-space: nowrap; }
+.tracker .on { font-weight: 700; color: var(--trk-on); }
+.tracker .sep { margin: 0 12px; }
+.pageno { position: absolute; right: 72px; bottom: 42px; min-width: 96px; text-align: center; font-size: 24px; line-height: 1; color: var(--muted); white-space: nowrap; }
+.slide > .src { position: absolute; left: var(--side); right: 320px; bottom: 54px; font-size: 24px; line-height: 1.45; color: var(--muted); white-space: nowrap; }
+
+/* 아래 띠: #deck 에 data-frame="band" 를 적은 덱에서만 (행사 이름 · 라벨 · 연사 · 쪽 번호) */
+.foot { position: absolute; left: var(--side); right: var(--side); top: 1000px; height: 80px; display: flex; align-items: center; gap: 24px;
+  border-top: 1px solid var(--rule); font-size: 24px; line-height: 1; color: var(--muted); white-space: nowrap; }
+.foot .ft-ev { font-weight: 700; color: var(--ink); }
+.foot .ft-sep { width: 1px; height: 24px; background: var(--rule); }
+.foot .ft-lb { font-weight: 700; color: var(--accent-ink); }
+.foot .ft-pg { margin-left: auto; }
+.foot .ft-date { color: var(--ink); }
+.foot .ft-logo { margin-left: auto; height: 44px; width: auto; }
+
+/* =========================================================================
+   레이아웃 8종
+   ========================================================================= */
+
+/* ---------- cover 표지 / closing 마무리: 위 한 줄 · 가운데 제목 · 아래 줄 ---------- */
+.cover.on, .closing.on { display: flex; flex-direction: column; padding: var(--top) var(--side) 54px; }
+.cover .event, .closing .event { flex: none; font-size: 30px; line-height: 1.45; color: var(--accent-ink); }
+.cover .main, .closing .main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.cover h1, .closing .thanks { margin-top: 30px; font: 700 90px/1.25 var(--f-title); color: var(--ink); text-wrap: balance; }
+.cover .sub, .closing .sub { margin-top: 36px; font-size: 42px; color: var(--fg); }
+.speaker { flex: none; font-size: 30px; line-height: 1.45; color: var(--muted); }
+.speaker .name { font-weight: 700; color: var(--ink); }
+.closing .qr { position: absolute; right: var(--side); bottom: 150px; width: 240px; text-align: center; }
+.closing .qr img { width: 240px; height: 240px; object-fit: contain; background: var(--panel); border-radius: var(--radius-sm); }
+.closing .qr figcaption { margin-top: 12px; font-size: 30px; color: var(--muted); }
+
+/* ---------- chapter 간지: 큰 숫자 · 제목 · 보조 한 줄. 그 밖의 요소는 두지 않음 ---------- */
+.chapter.on { display: flex; align-items: center; gap: 84px; padding: 0 var(--side) 90px 156px; }
+.chapter .no { flex: none; font: 700 180px/1.2 var(--f-title); color: var(--accent); }
+.chapter h2 { font: 700 66px/1.25 var(--f-title); color: var(--ink); text-wrap: balance; }
+.chapter .sub { margin-top: 18px; font-size: 30px; color: var(--muted); }
+
+/* ---------- content 본문: 구간 표시줄 → 제목 → 핵심 한 줄 → 본문 ---------- */
+.content > h1, .content > h2 { position: absolute; left: var(--side); right: var(--side); top: var(--title-top); height: var(--title-h);
+  font: 700 66px/84px var(--f-title); letter-spacing: var(--ls-title); color: var(--ink); white-space: nowrap; }
+.content > .key { position: absolute; left: var(--side); right: var(--side); top: var(--key-top); font-size: 39px; line-height: 57px; color: var(--fg); white-space: nowrap; }
+.content > .body { position: absolute; left: var(--side); right: var(--side); top: var(--body-top); height: var(--body-h); }
+.content:not(:has(> .key)) > .body { top: 228px; height: 732px; }
+
+/* ---------- statement 강조 문장 / stat 큰 숫자 ---------- */
+.center { position: absolute; left: var(--side); right: var(--side); top: 114px; height: 846px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.statement .lead { margin-bottom: 24px; font-size: 36px; color: var(--fg); }
+.statement h2 { font: 700 54px/1.4 var(--f-title); color: var(--ink); text-wrap: balance; }
+.statement .after { margin-top: 30px; font-size: 30px; color: var(--muted); }
+.stat .num { font: 700 180px/1.1 var(--f-title); color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stat .num small { margin-left: 12px; font-size: .3em; color: var(--ink); }
+.stat .cap { margin-top: 30px; font-size: 39px; color: var(--fg); }
+.stat .cap.sub { margin-top: 12px; font-size: 30px; color: var(--muted); }
+
+/* ---------- photo 이미지 전체 ---------- */
+.photo > img.fill, .photo > img.fit { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.photo > img.fill { object-fit: cover; }
+.photo > img.fit { object-fit: contain; }
+.photo .caption { position: absolute; left: var(--side); bottom: 54px; padding: 9px 18px; border-radius: var(--radius-sm); background: var(--bg); color: var(--muted); font-size: 30px; line-height: 1.45; }
+
+/* =========================================================================
+   본문 안에서 쓰는 조각
+   ========================================================================= */
+
+/* 상자 두 가지: 그림자 카드 / 면 상자 */
+.sh, .card, .flow > .node { background: var(--bg); border: 1px solid var(--card-line); border-radius: var(--radius);
+  box-shadow: 0 1.5px 3px var(--shadow-1), 0 9px 27px var(--shadow-2); }
+.panel, .card.panel, .flow > .node.panel { background: var(--panel); border: 0; border-radius: var(--radius-sm); box-shadow: none; }
+.panel { padding: 36px; }
+.mid { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+
+/* 목록: 평범한 글자 + 가는 선. 글머리표는 두지 않음 */
+.bullets > li, .lst > li { font-size: 36px; line-height: 1.45; padding: 18px 0; border-top: 1px solid var(--rule); }
+.bullets > li:first-child, .lst > li:first-child { border-top: 0; padding-top: 0; }
+.bullets.spaced > li { padding: 33px 0; }
+.bullets.sm > li, .lst.sm > li { font-size: 30px; padding: 15px 0; }
+.bullets > li.sub { color: var(--muted); }
+.bullets ul > li { margin-top: 6px; font-size: 30px; line-height: 1.45; color: var(--muted); }
+
+/* 나란히 비교: .cols 안에 .col (셋이면 .cols.three, 넷이면 .cols.four). 칸마다 크기와 굵기를 같게 */
+.cols { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 60px; }
+.cols.three { --n: 3; gap: 48px; }
+.cols.four { --n: 4; gap: 36px; }
+.col h3 { font: 700 39px/1.3 var(--f-title); color: var(--ink); margin-bottom: 24px; }
+.col p { font-size: 30px; line-height: 1.45; }
+.col p + p { margin-top: 15px; }
+.col .bullets > li { font-size: 30px; padding: 15px 0; }
+.col .bullets > li:first-child { padding-top: 0; }
+
+/* 카드 격자: .cards 안에 .card (그림자 카드). 면 상자로 쓰려면 .card.panel */
+.cards { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 36px; }
+.cards.two { --n: 2; }
+.cards.four { --n: 4; }
+.card { padding: 36px 42px; }
+.card .no { font: 700 51px/1.1 var(--f-title); color: var(--accent); margin-bottom: 15px; }
+.card h3 { font: 700 39px/1.3 var(--f-title); color: var(--ink); }
+.card p { margin-top: 18px; font-size: 30px; line-height: 1.45; color: var(--soft); }
+.card .bullets { margin-top: 24px; }
+.card .bullets > li { font-size: 30px; padding: 15px 0; }
+
+/* 흐름: .flow 안에 .node (사이의 가는 화살표는 자동). 칸 너비는 모두 같게 */
+.flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 54px; }
+.flow > .node { position: relative; padding: 42px 30px; }
+.flow > .node + .node::before { content: ""; position: absolute; left: -55px; top: 50%; width: 54px; height: 30px; margin-top: -15px; background: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20'%3E%3Cpath d='M2 10H32M25 4L32 10L25 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20'%3E%3Cpath d='M2 10H32M25 4L32 10L25 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flow .node .no { font: 700 51px/1.1 var(--f-title); color: var(--accent); margin-bottom: 15px; }
+.flow .node b { display: block; font: 700 36px/1.3 var(--f-title); color: var(--ink); }
+.flow .node span { display: block; margin-top: 18px; font-size: 30px; line-height: 1.45; color: var(--soft); }
+
+/* 표: 머리글은 면 상자 색 + 굵게, 행 사이는 가는 선 */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th, .tbl td { font-size: 30px; line-height: 1.45; text-align: left; vertical-align: top; padding: 18px 24px; border-bottom: 1px solid var(--rule); }
+.tbl th { background: var(--panel); font-weight: 700; color: var(--ink); }
+.tbl td:first-child { font-weight: 700; color: var(--ink); }
+.tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tbl tr.hl td { background: var(--panel); font-weight: 700; color: var(--ink); }
+
+/* 코드 · 명령어: 면 상자. 어두운 터미널 모형은 쓰지 않음.  span.k 키워드 .c 주석
+   한글이 든 지시문은 <pre class="code prompt"> 로 본문 글꼴 */
+.code { max-height: 100%; overflow: hidden; padding: 24px 30px; border-radius: var(--radius-sm); background: var(--panel); color: var(--ink);
+  font: 400 30px/1.5 var(--f-mono); white-space: pre; tab-size: 4; font-variant-ligatures: none; }   /* 합자를 끔: <!-- 가 화살표로 바뀌지 않게 */
+.code + .code { margin-top: 24px; }
+.code code { font: inherit; }
+.code.prompt { font-family: var(--f-body); font-weight: 500; white-space: pre-wrap; }
+.code .k { font-weight: 700; color: var(--accent-ink); }
+.code .c { color: var(--muted); }
+.code .s, .code .n { color: var(--ink); }
+
+/* 그림 + 캡션: 그림에 모서리와 카드 그림자, 캡션은 가운데 */
+.media { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.media img { max-width: 100%; max-height: calc(100% - 62px); width: auto; height: auto; object-fit: contain; border-radius: var(--radius);
+  box-shadow: 0 1.5px 3px var(--shadow-1), 0 9px 27px var(--shadow-2); }
+.media figcaption { font-size: 30px; line-height: 1.45; color: var(--muted); text-align: center; }
+
+/* 한 줄 결론: 본문 영역 맨 아래에 붙는 줄 */
+.takeaway { position: absolute; left: 0; right: 0; bottom: 0; padding-top: 24px; border-top: 1px solid var(--rule); font-weight: 700; font-size: 39px; line-height: 1.45; color: var(--ink); }
+
+/* 이름표: 파일 이름 · 키 이름처럼 짧은 글. 면 상자 색, 네모 */
+.tag, .slide kbd { display: inline-block; font: inherit; font-size: 30px; line-height: 42px; padding: 0 15px; border-radius: 9px; background: var(--panel); color: var(--ink); white-space: nowrap; }
+
+/* 직접 그리는 다이어그램: <svg class="dg" viewBox="0 0 1728 H" width="1728" height="H">
+   viewBox 폭을 그리는 폭과 같게 잡으면 1 단위 = 1px 이라 아래 글자 크기가 실제 크기다.
+   SVG 에 색 속성(fill="#...")을 적지 않고 이 클래스만 쓴다. 노드 9개, 화살표 12개, 강조(.hl) 1~2곳까지 */
+.dg { display: block; overflow: visible; }
+.dg text { font-family: var(--f-body); }
+.dg .node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.8; }
+.dg .node.hl { stroke: var(--accent); stroke-width: 3; }
+.dg .node.pn { fill: var(--panel); stroke: none; }
+.dg .ln { fill: none; stroke: var(--muted); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.dg .ln.hl { stroke: var(--accent); }
+.dg .ln.dash { stroke-dasharray: 9 7.5; }
+/* 단계에 맞춰 짚기: <rect class="node hl keep" data-at="2"> 는 2단계가 되어야 강조색이 된다 */
+.dg .node.hl[data-at]:not(.shown) { stroke: var(--ink); stroke-width: 1.8; transition: stroke .4s; }
+.dg .ln.hl[data-at]:not(.shown) { stroke: var(--muted); }
+.dg .num { font-size: 42px; font-weight: 700; fill: var(--accent); }
+.dg .t { font-size: 36px; font-weight: 700; fill: var(--ink); }
+.dg .t2 { font-size: 30px; font-weight: 500; fill: var(--fg); }
+.dg .lbl { font-size: 30px; font-weight: 500; fill: var(--accent-ink); }
+.dg .lg { font-size: 30px; font-weight: 500; fill: var(--muted); }
+.dg .rule { stroke: var(--rule); stroke-width: 1; }
+/* 선이 그려짐: <path class="ln draw keep" data-at="1" pathLength="1" d="..."> */
+.dg .draw, .chart .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s cubic-bezier(.4, 0, .2, 1) var(--d, 0s); }
+.dg .draw.shown, .chart .draw.shown { stroke-dashoffset: 0; }
+
+/* 그래프: tools/chart.py 가 만든 <svg class="chart">. 색은 차트 계열 토큰, 글자는 본문 글자색 */
+.chart { display: block; max-width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--f-body); font-size: 30px; font-weight: 500; fill: var(--fg); font-variant-numeric: tabular-nums; }
+.chart .tick { fill: var(--muted); }
+.chart .val { font-weight: 700; fill: var(--ink); }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .axis { stroke: var(--muted); stroke-width: 1.5; }
+.chart .bar.s1, .chart .sw.s1, .chart .pt.s1 { fill: var(--s1); }
+.chart .bar.s2, .chart .sw.s2, .chart .pt.s2, .chart .bar.hl { fill: var(--s2); }
+.chart .bar.s3, .chart .sw.s3, .chart .pt.s3 { fill: var(--s3); }
+.chart .bar.s4 { fill: var(--s4); }
+.chart .ln { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chart .ln.s1 { stroke: var(--s1); } .chart .ln.s2 { stroke: var(--s2); } .chart .ln.s3 { stroke: var(--s3); }
+.chart .pt { stroke: var(--bg); stroke-width: 3; }
+
+/* 단위 격자: 셀 수 있는 양을 칸으로 보여 준다. <div class="units doc" style="--cols:20"><i></i><i></i>...</div>
+   --cols 열 수(기본 10) · --u 칸 너비(기본 51px) · --uh 칸 높이(기본 --u) · --gap 간격(기본 15px)
+   모양: (없음) 네모 · .dot 동그라미 · .doc 문서 · .person 사람.  켜진 칸은 i.on 또는 slides.css 에서 background: var(--fig-on)
+   일부만 채우기(소수 부분): <i><b></b></i> 에 --fill: 0~1. 차례로 채우려면 b 에 --i 번호 */
+:root {
+  --shape-doc: polygon(0 0, 70% 0, 100% 24%, 100% 100%, 0 100%, 0 50%);        /* 접힌 모서리 문서 */
+  --shape-req: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 45% 50%);       /* 오른쪽을 가리키는 꺾쇠. 꼭짓점 수가 문서와 같아 서로 바뀔 때 이어진다 */
+  --mask-person: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='6.5' r='4.5'/%3E%3Cpath d='M3.5 24v-4a8.5 8.5 0 0 1 17 0v4z'/%3E%3C/svg%3E");
+}
+.units { display: grid; grid-template-columns: repeat(var(--cols, 10), var(--u, 51px)); gap: var(--gap, 15px); }
+.units > i { position: relative; display: block; height: var(--uh, var(--u, 51px)); border-radius: 7px; background: var(--fig-off); overflow: hidden; }
+.units > i.on { background: var(--fig-on); }
+.units > i > b { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--fill, 0) * 100%); background: var(--fig-on); transition: width .45s ease calc(var(--i, 0) * 55ms); }
+.units.dot > i { border-radius: 50%; }
+.units.doc > i { border-radius: 4px; clip-path: var(--shape-doc); }
+.units.doc.lines > i::before { content: ""; position: absolute; z-index: 1; left: 18%; right: 18%; top: 40%; height: 6px; border-radius: 3px; background: var(--bg); box-shadow: 0 18px 0 var(--bg), 0 36px 0 var(--bg); }   /* 글줄: 칸 높이가 90px 안팎 이상일 때만 .lines 를 붙인다 */
+.units.person > i { border-radius: 0; -webkit-mask: var(--mask-person) center / contain no-repeat; mask: var(--mask-person) center / contain no-repeat; }
+
+/* 움직이는 점: <i class="tok"></i>. 위치(left · top)와 단계별 이동은 slides.css 에 적는다
+   기본은 가는 방향을 가리키는 꺾쇠(요청), .doc 은 문서(자료). 단계에 따라 바꾸려면 slides.css 에서 clip-path: var(--shape-doc)
+   왼쪽으로 갈 때 꺾쇠를 뒤집으려면 transform: scaleX(-1) */
+.tok { position: absolute; width: 36px; height: 36px; background: var(--fig-on); clip-path: var(--shape-req);
+  transition: left .9s cubic-bezier(.4, 0, .2, 1), top .9s cubic-bezier(.4, 0, .2, 1), transform .5s, clip-path .4s; }
+.tok.doc { clip-path: var(--shape-doc); }
+
+/* 실시간 3D (extras/three): <div class="live3d" data-scene="이름" data-no-nav><img class="poster" src alt></div>
+   기본으로 보이는 것은 마지막 단계의 그림(poster). 3D 가 실제로 그려지면 .ready 가 붙어 그림을 가리고,
+   전체 보기 · 인쇄에서는 다시 그림을 보여 줌 */
+.live3d { position: relative; overflow: hidden; }
+.live3d canvas, .live3d .poster { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.live3d .poster { object-fit: contain; }
+.live3d canvas { opacity: 0; }
+.live3d.ready canvas { opacity: 1; }
+.live3d.ready .poster { opacity: 0; }
+.live3d .l3 { position: absolute; left: 0; top: 0; font-size: 30px; font-weight: 700; color: var(--ink); white-space: nowrap; pointer-events: none; }
+body.static .live3d canvas, body.static .live3d .l3 { opacity: 0 !important; }
+body.static .live3d .poster { opacity: 1 !important; }
+
+/* =========================================================================
+   단계 (한 장 안에서 → 를 누를 때마다 차례로)
+     data-at="2"     2단계부터 보임        data-until="3"  3단계까지만 보임
+     class="keep"    숨기지 않음. .shown / .now 가 붙을 때 모양만 바꾸고 싶을 때
+     data-fx="up|pop|left"  나타나는 모양
+     style="--d:.3s" 같은 단계 안에서 조금 늦게
+   deck.js 가 요소에 .shown(보이는 중) .now(방금 나타남) .gone(지나감), 장에 data-step="n" 을 붙입니다.
+   ========================================================================= */
+.slide [data-at]:not(.keep) { opacity: 0; transition: opacity .5s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), transform .5s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }
+.slide [data-at].shown:not(.keep) { opacity: 1; }
+/* data-until 을 지난 요소는 사라짐 (data-at 없이 처음부터 보이던 요소도 같음) */
+.slide [data-until]:not(.keep) { transition: opacity .5s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), transform .5s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }
+.slide [data-until].gone:not(.keep) { opacity: 0; }
+.slide [data-at][data-fx="up"]:not(.shown) { transform: translateY(18px); }
+.slide [data-at][data-fx="left"]:not(.shown) { transform: translateX(-27px); }
+.slide [data-at][data-fx="pop"]:not(.shown) { transform: scale(.92); }
+/* 하나씩 짚을 때: <ul class="bullets focus">: 지금 단계가 아닌 줄은 옅게 */
+.focus > [data-at].shown:not(.now) { opacity: .35; }
+body.static .focus > [data-at].shown:not(.now) { opacity: 1; }
+
+/* 글자가 하나씩 써짐: <span data-at="1" data-type>...</span>  (data-type="|" 이면 | 로 나눈 덩어리마다) */
+[data-type] > span { opacity: 0; }
+[data-type].shown > span { opacity: 1; transition: opacity 0s linear calc(var(--i) * var(--type-ms, 50ms) + var(--d, 0s)); }
+.slide [data-type][data-at] { opacity: 1; }
+
+/* 영상: <div class="vid"><video data-autoplay muted playsinline src></video><img class="poster" src></div>
+   전체 보기·인쇄에서는 영상 대신 마지막 장면 그림(poster)을 보여 줌 */
+.vid { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--bg); box-shadow: 0 1.5px 3px var(--shadow-1), 0 9px 27px var(--shadow-2); }
+.vid video, .vid .poster { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+.vid .poster { display: none; }
+
+/* =========================================================================
+   정지 상태: 전체 보기(O) · 인쇄 · ?print=1
+   deck.js 가 모든 장을 마지막 단계로 맞춘 뒤 body.static 을 붙입니다.
+   전환은 끄고 애니메이션은 "다 끝난 모습"으로 보내므로, 장마다 인쇄용 규칙을 따로 적을 필요가 없습니다.
+   ========================================================================= */
+body.static .slide, body.static .slide *, body.static .slide *::before, body.static .slide *::after {
+  transition: none !important; animation-delay: -9999s !important; animation-iteration-count: 1 !important;
+}
+body.static .vid video { display: none; }
+body.static .vid .poster { display: block; }
+
+/* =========================================================================
+   화면 도구: 쪽 표시 · 전체 보기(O) · 가이드(G) · 대본(N) · 도움말(H) · 점검(?check=1)
+   무대 밖의 도구라 덱 색과 따로 둡니다(어두운 바탕).
+   ========================================================================= */
+#hud { position: fixed; left: 16px; bottom: 12px; z-index: 10; font: 500 13px/1 Consolas, monospace; color: rgba(255, 255, 255, .5); mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: opacity .6s; }
+
+body.overview { overflow-y: auto; }
+body.overview #deck { position: static; transform: none !important; width: auto; height: auto; display: grid; grid-template-columns: repeat(var(--ov-cols, 4), max-content); justify-content: center; gap: 20px; padding: 24px; }
+body.overview .slide { display: block; position: relative; zoom: var(--ov-zoom, .2); cursor: pointer; }
+body.overview .slide.cover, body.overview .slide.closing, body.overview .slide.chapter { display: flex; }
+body.overview .slide.on { outline: calc(4px / var(--ov-zoom, .2)) solid var(--accent); }
+body.overview .slide:hover { outline: calc(2px / var(--ov-zoom, .2)) solid #888; }
+body.overview #hud, body.overview #guides, body.overview #notes, body.overview #notes-btn { display: none; }
+
+#guides { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 5; pointer-events: none; display: none; font: 700 22px/1 var(--f-body); }
+body.guides #guides { display: block; }
+#guides div { position: absolute; }
+#guides .g-side { top: 0; bottom: 0; left: var(--side); right: var(--side); border: 0 dashed #E08A00; border-width: 0 2px; }
+#guides .g-title { left: var(--side); right: var(--side); top: var(--title-top); height: var(--title-h); border: 2px dashed #0A84C1; color: #0A84C1; }
+#guides .g-body { left: var(--side); right: var(--side); top: var(--body-top); height: var(--body-h); border: 2px dashed #C2359B; color: #C2359B; }
+#guides .g-foot { left: 0; right: 0; top: var(--foot-y); border-top: 2px solid #E08A00; }
+#guides span { position: absolute; right: 8px; bottom: 8px; white-space: nowrap; }
+
+#notes { display: none; position: fixed; z-index: 30; overflow-y: auto; background: #101010; color: #BDBDBD; font-family: var(--f-body); -webkit-overflow-scrolling: touch; }
+body.notes-on #notes { display: block; }
+@media (orientation: landscape) { body.notes-on #notes { top: 0; right: 0; bottom: 0; width: var(--np-w, 32vw); padding: 26px 30px 72px; } }
+@media (orientation: portrait) { body.notes-on #notes { left: 0; right: 0; bottom: 0; top: var(--np-top, 56vw); padding: 16px 18px 72px; } }
+#notes .nh { margin-bottom: 16px; font: 700 13px/1.3 Consolas, monospace; letter-spacing: .04em; color: #58C9C5; }
+#notes .seg { margin: 0 -12px; padding: 10px 12px 1px; border-radius: 8px; }
+#notes .seg p { margin: 0 0 12px; font-weight: 500; font-size: 17px; line-height: 1.7; }
+#notes .seg.past p { color: #707070; }
+#notes .seg.now { background: #1D2A2B; }
+#notes .seg.now p { color: #fff; }
+#notes .tag { display: inline-block; margin-right: 8px; padding: 3px 7px; border-radius: 4px; background: #2A2A2A; color: #58C9C5; font: 700 11px/1 Consolas, monospace; vertical-align: 2px; }
+#notes .seg.now .tag { background: #58C9C5; color: #101010; }
+#notes .none { color: #666; font-size: 15px; }
+#notes-btn { position: fixed; right: 14px; bottom: 14px; z-index: 31; padding: 7px 12px; border: 1px solid #3A3A3A; border-radius: 6px; background: rgba(16, 16, 16, .85); color: #9A9A9A; font: 500 13px/1 var(--f-body); cursor: pointer; opacity: .35; transition: opacity .2s; }
+#notes-btn:hover, body.notes-on #notes-btn { opacity: 1; color: #58C9C5; border-color: #58C9C5; }
+
+#help, #check { display: none; position: fixed; z-index: 40; inset: 0; overflow: auto; padding: 48px; background: rgba(8, 8, 10, .93); color: #E6E6E6; font: 500 16px/1.6 var(--f-body); }
+body.help-on #help, body.check-on #check { display: block; }
+#help h2, #check h2 { margin: 0 0 18px; font: 700 22px/1.3 var(--f-body); color: #58C9C5; }
+#help table, #check table { border-collapse: collapse; }
+#help td, #check td, #check th { padding: 6px 18px 6px 0; vertical-align: top; text-align: left; }
+#help td:first-child { font-family: Consolas, monospace; color: #58C9C5; white-space: nowrap; }
+#check .err { color: #FF7A7A; } #check .warn { color: #FFC66D; } #check .ok { color: #8EE28E; }
+#check th { color: #9A9A9A; font-weight: 700; border-bottom: 1px solid #333; }
+#check a { color: inherit; }
+
+/* =========================================================================
+   인쇄 → PDF (Chrome 인쇄 창에서 「배경 그래픽」 켜기). 한 장이 한 쪽.
+   ========================================================================= */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  #deck { position: static; transform: none !important; width: 1920px; height: auto; display: block !important; padding: 0 !important; }
+  .slide { position: relative; display: block !important; zoom: 1 !important; outline: 0 !important; break-after: page; page-break-after: always;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide.cover, .slide.closing, .slide.chapter { display: flex !important; }
+  .slide:last-of-type { break-after: auto; page-break-after: auto; }
+  .slide, .slide *, .slide *::before, .slide *::after { transition: none !important; animation-delay: -9999s !important; animation-iteration-count: 1 !important; }
+  .vid video { display: none !important; }
+  .vid .poster { display: block !important; }
+  .live3d canvas, .live3d .l3 { opacity: 0 !important; }
+  .live3d .poster { opacity: 1 !important; }
+  .focus > [data-at].shown { opacity: 1 !important; }
+  #hud, #guides, #notes, #notes-btn, #help, #check { display: none !important; }
+}

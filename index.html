@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>사회과학연구에서 AI 에이전트를 설문에 활용할 수 있을까? · 국가인공지능전략위원회 × 공공AX네트워크 언컨퍼런스</title>
+<meta name="description" content="국가인공지능전략위원회 × 공공AX네트워크 언컨퍼런스 · 박동찬(한국직업능력연구원) · 2026.12.18 · 스페이스쉐어 서울역3센터">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFFFFF'/%3E%3Crect x='14' y='18' width='36' height='6' fill='%23202D3A'/%3E%3Crect x='14' y='30' width='26' height='6' fill='%2300928F'/%3E%3Crect x='14' y='42' width='18' height='6' fill='%23D2DBDC'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/KoPubDotum-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/KoPubDotum-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<!-- CSS·JS 를 고치면 ?v= 숫자를 올립니다 (python tools/bump.py). 이미 본 사람의 브라우저가 새 파일을 받게 하려는 것 -->
+<link rel="stylesheet" href="assets/css/theme.css?v=1">
+<link rel="stylesheet" href="assets/css/deck.css?v=1">
+<link rel="stylesheet" href="assets/css/slides.css?v=1">
+</head>
+<body>
+<!--
+  웹 발표 덱
+  - <section class="slide 레이아웃"> 하나가 한 장. 위에서부터 차례로 쪽 번호가 붙습니다
+  - 구간 표시줄(맨 위)과 쪽 번호(오른쪽 아래)는 자동. 구간 이름은 #deck 의 data-sections, 장의 구간은 data-sec (1부터)
+  - 레이아웃: cover 표지 · chapter 간지 · content 본문 · statement 강조 문장 · stat 큰 숫자 · photo 이미지 전체 · closing 마무리
+  - 본문 장의 순서: 제목(한 줄) → 핵심 문장(.key, 한 줄) → 본문(.body). 본문은 x 96~1824, y 300~960 안에
+  - 글자: 본문 36 · 보조 30 · 출처 24. 30px 보다 작은 본문 글자는 쓰지 않음. G 키로 가이드, 주소에 ?check=1 로 점검
+  - 상자는 그림자 카드(.card) 아니면 면 상자(.panel). 목록은 평범한 글자 + 가는 선. 강조색은 한 장에 1~2곳
+  - 움직이는 그림의 켜짐 · 꺼짐 색은 --fig-on · --fig-off. 세는 양은 단위 격자(.units), 오가는 것은 움직이는 점(.tok). 견본은 12 · 13번 장
+  - 장마다 맨 위 주석에 "번호 · 한 줄 요약 · (다음 키: 1 ..., 2 ...)" 를 적어 둡니다. 나중에 고칠 때의 지도입니다
+-->
+<div id="deck"
+     data-sections="계기|설계|실행|결과|한계|활용"
+     data-event="국가인공지능전략위원회 × 공공AX네트워크 언컨퍼런스"
+     data-date="2026.12.18"
+     data-venue="스페이스쉐어 서울역3센터">
+
+<!-- 1 표지 -->
+<section class="slide cover s01" data-sec="0">
+  <div class="event">국가인공지능전략위원회 × 공공AX네트워크 언컨퍼런스</div>
+  <div class="main">
+    <h1>사회과학연구에서 AI 에이전트를<br>설문에 활용할 수 있을까?</h1>
+    <p class="sub">NVIDIA Nemotron-Personas-Korea로 해 본 설문 시뮬레이션</p>
+  </div>
+  <div class="speaker">2026. 12. 18. · <span class="name">박동찬</span> · 한국직업능력연구원 (Ph.D in Education)</div>
+  <p class="src">본 발표자료는 Claude Code(Fable 5.2, Opus 5.5)와 Codex(gpt-6.3-astra)를 활용하여 작성하였음</p>
+</section>
+
+<!-- 2 간지 1 왜 설문조사에 AI로 시뮬레이션을 해 볼 생각을 했나? -->
+<section class="slide chapter s02" data-sec="1">
+  <div class="no">1</div>
+  <div>
+    <h2>왜 설문조사에 AI로<br>시뮬레이션을 해 볼 생각을 했나?</h2>
+    <p class="sub">허깅페이스에 올라온 데이터 셋에서 시작된 궁금증</p>
+  </div>
+</section>
+
+<!-- 3 4월, 허깅페이스에 올라온 데이터 셋 -->
+<section class="slide content s03" data-sec="1">
+  <h2>4월, 허깅페이스에 올라온 데이터 셋</h2>
+  <p class="key">한국 사람 100만 명의 합성 페르소나를 보고, Threads에 4월 27일 게시한 포스팅</p>
+  <div class="body">
+    <div class="post sh">
+      <p class="hd">Threads · 2026-04-27 · 발표자의 포스팅</p>
+      <p class="tx">6일전 허깅페이스에 올라온 Nemotron-Personas-Korea를 보고 <span class="mk keep" data-at="1">어디다 써먹을 수 있을까..</span> 하다가 아직 문항이 완성되지는 않았지만 올해 연구과제 중 서베이를 시행해야 하는 연구과제가 있어 (아, 내 과제도 있구나...) 설문대상 300명을 뽑아 응답을 시키고 분석까지도 시켜봤다.</p>
+      <p class="tx">본 설문 시행하고 나서 비슷하게 나오면, 이거 써먹을 수 있는데가 많겠는데!!!라는 생각이 드는데, <span class="mk keep" data-at="2">실제 설문 결과가 너무너무 기대된다</span> :D</p>
+    </div>
+  </div>
+  <p class="src">데이터 셋: Hugging Face nvidia/Nemotron-Personas-Korea (2026. 4. 공개)</p>
+</section>
+
+<!-- 4 설문조사는 예산과 시간이 많이 드는 연구 방법 -->
+<section class="slide content s04" data-sec="1">
+  <h2>설문조사는 예산과 시간이 많이 드는 연구 방법</h2>
+  <p class="key">문항 개발부터 결과 분석까지, 단계마다 예산과 시간이 듦</p>
+  <div class="body">
+    <div class="flow">
+      <div class="node"><b>문항 개발</b></div>
+      <div class="node"><b>파일럿</b></div>
+      <div class="node"><b>문항 수정</b></div>
+      <div class="node"><b>실제 조사</b></div>
+      <div class="node"><b>결과 분석</b></div>
+    </div>
+    <div class="ask">
+      <span data-at="1" data-fx="up">?</span>
+      <span data-at="1" data-fx="up" style="--d:.08s">?</span>
+      <span data-at="1" data-fx="up" style="--d:.16s">?</span>
+      <span data-at="1" data-fx="up" style="--d:.24s">?</span>
+      <span data-at="1" data-fx="up" style="--d:.32s">?</span>
+    </div>
+    <p class="askline" data-at="1" data-fx="up" style="--d:.5s">어느 부분에 활용할 수 있을까?</p>
+  </div>
+</section>
+
+<!-- 5 강조 문장 -->
+<section class="slide statement s05" data-sec="1">
+  <div class="center">
+    <h2>그리고, <span class="sim">가상 응답자</span>의 문항응답 결과는<br>실제 조사와 얼마나, 어떻게 차이가 날까?</h2>
+    <p class="after">마침, 올해 과제에서 사무직 대상 설문을 시행해야 했음</p>
+  </div>
+</section>
+
+<!-- 6 간지 2 그래서, 시뮬레이션은 어떻게 설계했나? -->
+<section class="slide chapter s06" data-sec="2">
+  <div class="no">2</div>
+  <div>
+    <h2>그래서, 시뮬레이션은 어떻게 설계했나?</h2>
+    <p class="sub">페르소나 데이터 셋, 설문 응답자 추출, 실제 조사와의 비교, AI 에이전트 팀</p>
+  </div>
+</section>
+
+<!-- 7 페르소나 데이터 셋: Nemotron-Personas-Korea -->
+<section class="slide content s07" data-sec="2">
+  <h2>페르소나 데이터 셋: Nemotron-Personas-Korea</h2>
+  <p class="key">공식 통계의 분포를 확률 그래프 모형으로 반영하고, 언어모델로 서술을 생성한 가상 인물</p>
+  <div class="body">
+    <div class="nums">
+      <div class="n"><b>100만 <small>명</small></b><span>합성 페르소나</span></div>
+      <div class="n"><b>26<small>개 필드</small></b><span>인구·지리 12, 페르소나 서술 7, 속성 6, 식별자 1</span></div>
+      <div class="n"><b>CC BY 4.0</b><span>출처를 밝히면 누구나 사용 가능</span></div>
+    </div>
+    <div class="ex sh">
+      <p class="hd">예시 · 남자 · 37세 · 배우자 있음 · 4년제 대학교 · 회계 사무원 · 경북 포항시 북구</p>
+      <div class="row"><b>직업</b><span>포항의 사회복지시설에서 1원 한 장 틀리지 않는 엑셀 시트를 만들어내며 정부 감사를&nbsp;...</span></div>
+      <div class="row"><b>가족</b><span>포항 북구의 아파트에서 배우자, 자녀와 함께 단란한 가정을 꾸리며 가장으로서의 책임감을&nbsp;...</span></div>
+      <div class="row"><b>음식</b><span>주 5회 이상 외식을 하며 정갈한 한정식집의 나물 반찬으로 건강을 챙기다가도, 금요일 밤이면&nbsp;...</span></div>
+    </div>
+    <p class="note">주: Hugging Face nvidia/Nemotron-Personas-Korea에서 내려받을 수 있음(Parquet 9개 파일, 약 2GB).<br>예시는 한 명의 서술 7종(요약, 직업, 가족, 음식, 여행, 스포츠, 예술) 가운데 3종의 앞부분</p>
+    <div class="gap" data-at="1" data-fx="up">
+      <p><b>설문의 응답자 특성(Demographic) 문항에는 있지만 데이터 셋에는 없는 것</b></p>
+      <p>고용형태, 조직유형, 조직규모, 근속연수, 소득 → <em>서술을 근거로 추론</em></p>
+    </div>
+  </div>
+  <p class="src">NVIDIA(2026). Nemotron-Personas-Korea, CC BY 4.0 (2026. 4. 공개)<br>근거 통계: 국가통계포털(KOSIS), 대법원, 국민건강보험공단, 농촌경제연구원, NAVER Cloud · 생성 도구: NeMo Data Designer</p>
+</section>
+
+<!-- 8 데이터 셋에서 설문 응답자 추출 -->
+<section class="slide content s08" data-sec="2" data-steps="2">
+  <h2>데이터 셋에서 설문 응답자 추출</h2>
+  <div class="body">
+    <div class="big">
+      <span data-until="0">사무직 12만 4,931명에서 응답 후보 <em>3,350명</em></span>
+      <span data-at="1" data-until="1">그 가운데 <em>2,252명</em>에게 설문을 시행</span>
+      <span data-at="2">생성형 AI 사용경험자 <em>1,400명</em></span>
+    </div>
+    <div class="units person" style="--u:38px; --gap:9px" role="img" aria-label="응답 후보 3,350명 가운데 2,252명에게 설문을 시행했고, 그 가운데 생성형 AI 사용경험자 1,400명을 분석함. 한 칸은 10명"><i style="--c:0"></i><i style="--c:0"></i><i style="--c:0"></i><i style="--c:0"></i><i style="--c:0"></i><i style="--c:0"></i><i style="--c:0"></i><i style="--c:0"></i><i style="--c:0"></i><i style="--c:0"></i><i style="--c:1"></i><i style="--c:1"></i><i style="--c:1"></i><i style="--c:1"></i><i style="--c:1"></i><i style="--c:1"></i><i style="--c:1"></i><i style="--c:1"></i><i style="--c:1"></i><i style="--c:1"></i><i style="--c:2"></i><i style="--c:2"></i><i style="--c:2"></i><i style="--c:2"></i><i style="--c:2"></i><i style="--c:2"></i><i style="--c:2"></i><i style="--c:2"></i><i style="--c:2"></i><i style="--c:2"></i><i style="--c:3"></i><i style="--c:3"></i><i style="--c:3"></i><i style="--c:3"></i><i style="--c:3"></i><i style="--c:3"></i><i style="--c:3"></i><i style="--c:3"></i><i style="--c:3"></i><i style="--c:3"></i><i style="--c:4"></i><i style="--c:4"></i><i style="--c:4"></i><i style="--c:4"></i><i style="--c:4"></i><i style="--c:4"></i><i style="--c:4"></i><i style="--c:4"></i><i style="--c:4"></i><i style="--c:4"></i><i style="--c:5"></i><i style="--c:5"></i><i style="--c:5"></i><i style="--c:5"></i><i style="--c:5"></i><i style="--c:5"></i><i style="--c:5"></i><i style="--c:5"></i><i style="--c:5"></i><i style="--c:5"></i><i style="--c:6"></i><i style="--c:6"></i><i style="--c:6"></i><i style="--c:6"></i><i style="--c:6"></i><i style="--c:6"></i><i style="--c:6"></i><i style="--c:6"></i><i style="--c:6"></i><i style="--c:6"></i><i style="--c:7"></i><i style="--c:7"></i><i style="--c:7"></i><i style="--c:7"></i><i style="--c:7"></i><i style="--c:7"></i><i style="--c:7"></i><i style="--c:7"></i><i style="--c:7"></i><i style="--c:7"></i><i style="--c:8"></i><i style="--c:8"></i><i style="--c:8"></i><i style="--c:8"></i><i style="--c:8"></i><i style="--c:8"></i><i style="--c:8"></i><i style="--c:8"></i><i style="--c:8"></i><i style="--c:8"></i><i style="--c:9"></i><i style="--c:9"></i><i style="--c:9"></i><i style="--c:9"></i><i style="--c:9"></i><i style="--c:9"></i><i style="--c:9"></i><i style="--c:9"></i><i style="--c:9"></i><i style="--c:9"></i><i style="--c:10"></i><i style="--c:10"></i><i style="--c:10"></i><i style="--c:10"></i><i style="--c:10"></i><i style="--c:10"></i><i style="--c:10"></i><i style="--c:10"></i><i style="--c:10"></i><i style="--c:10"></i><i style="--c:11"></i><i style="--c:11"></i><i style="--c:11"></i><i style="--c:11"></i><i style="--c:11"></i><i style="--c:11"></i><i style="--c:11"></i><i style="--c:11"></i><i style="--c:11"></i><i style="--c:11"></i><i style="--c:12"></i><i style="--c:12"></i><i style="--c:12"></i><i style="--c:12"></i><i style="--c:12"></i><i style="--c:12"></i><i style="--c:12"></i><i style="--c:12"></i><i style="--c:12"></i><i style="--c:12"></i><i style="--c:13"></i><i style="--c:13"></i><i style="--c:13"></i><i style="--c:13"></i><i style="--c:13"></i><i style="--c:13"></i><i style="--c:13"></i><i style="--c:13"></i><i style="--c:13"></i><i style="--c:13"></i><i style="--c:14"></i><i style="--c:14"></i><i style="--c:14"></i><i style="--c:14"></i><i style="--c:14"></i><i style="--c:14"></i><i style="--c:14"></i><i style="--c:14"></i><i style="--c:14"></i><i style="--c:14"></i><i style="--c:15"></i><i style="--c:15"></i><i style="--c:15"></i><i style="--c:15"></i><i style="--c:15"></i><i style="--c:15"></i><i style="--c:15"></i><i style="--c:15"></i><i style="--c:15"></i><i style="--c:15"></i><i style="--c:16"></i><i style="--c:16"></i><i style="--c:16"></i><i style="--c:16"></i><i style="--c:16"></i><i style="--c:16"></i><i style="--c:16"></i><i style="--c:16"></i><i style="--c:16"></i><i style="--c:16"></i><i style="--c:17"></i><i style="--c:17"></i><i style="--c:17"></i><i style="--c:17"></i><i style="--c:17"></i><i style="--c:17"></i><i style="--c:17"></i><i style="--c:17"></i><i style="--c:17"></i><i style="--c:17"></i><i style="--c:18"></i><i style="--c:18"></i><i style="--c:18"></i><i style="--c:18"></i><i style="--c:18"></i><i style="--c:18"></i><i style="--c:18"></i><i style="--c:18"></i><i style="--c:18"></i><i style="--c:18"></i><i style="--c:19"></i><i style="--c:19"></i><i style="--c:19"></i><i style="--c:19"></i><i style="--c:19"></i><i style="--c:19"></i><i style="--c:19"></i><i style="--c:19"></i><i style="--c:19"></i><i style="--c:19"></i><i style="--c:20"></i><i style="--c:20"></i><i style="--c:20"></i><i style="--c:20"></i><i style="--c:20"></i><i style="--c:20"></i><i style="--c:20"></i><i style="--c:20"></i><i style="--c:20"></i><i style="--c:20"></i><i style="--c:21"></i><i style="--c:21"></i><i style="--c:21"></i><i style="--c:21"></i><i style="--c:21"></i><i style="--c:21"></i><i style="--c:21"></i><i style="--c:21"></i><i style="--c:21"></i><i style="--c:21"></i><i style="--c:22"></i><i style="--c:22"></i><i style="--c:22"></i><i style="--c:22"></i><i style="--c:22"></i><i style="--c:22"></i><i style="--c:22"></i><i style="--c:22"></i><i style="--c:22"></i><i style="--c:22"></i><i style="--c:23"></i><i style="--c:23"></i><i style="--c:23"></i><i style="--c:23"></i><i style="--c:23"></i><i style="--c:23"></i><i style="--c:23"></i><i style="--c:23"></i><i style="--c:23"></i><i style="--c:23"></i><i style="--c:24"></i><i style="--c:24"></i><i style="--c:24"></i><i style="--c:24"></i><i style="--c:24"></i><i style="--c:24"></i><i style="--c:24"></i><i style="--c:24"></i><i style="--c:24"></i><i style="--c:24"></i><i style="--c:25"></i><i style="--c:25"></i><i style="--c:25"></i><i style="--c:25"></i><i style="--c:25"></i><i style="--c:25"></i><i style="--c:25"></i><i style="--c:25"></i><i style="--c:25"></i><i style="--c:25"></i><i style="--c:26"></i><i style="--c:26"></i><i style="--c:26"></i><i style="--c:26"></i><i style="--c:26"></i><i style="--c:26"></i><i style="--c:26"></i><i style="--c:26"></i><i style="--c:26"></i><i style="--c:26"></i><i style="--c:27"></i><i style="--c:27"></i><i style="--c:27"></i><i style="--c:27"></i><i style="--c:27"></i><i style="--c:27"></i><i style="--c:27"></i><i style="--c:27"></i><i style="--c:27"></i><i style="--c:27"></i><i style="--c:28"></i><i style="--c:28"></i><i style="--c:28"></i><i style="--c:28"></i><i style="--c:28"></i><i style="--c:28"></i><i style="--c:28"></i><i style="--c:28"></i><i style="--c:28"></i><i style="--c:28"></i><i style="--c:29"></i><i style="--c:29"></i><i style="--c:29"></i><i style="--c:29"></i><i style="--c:29"></i><i style="--c:29"></i><i style="--c:29"></i><i style="--c:29"></i><i style="--c:29"></i><i style="--c:29"></i><i style="--c:30"></i><i style="--c:30"></i><i style="--c:30"></i><i style="--c:30"></i><i style="--c:30"></i><i style="--c:30"></i><i style="--c:30"></i><i style="--c:30"></i><i style="--c:30"></i><i style="--c:30"></i><i style="--c:31"></i><i style="--c:31"></i><i style="--c:31"></i><i style="--c:31"></i><i style="--c:31"></i><i style="--c:31"></i><i style="--c:31"></i><i style="--c:31"></i><i style="--c:31"></i><i style="--c:31"></i><i style="--c:32"></i><i style="--c:32"></i><i style="--c:32"></i><i style="--c:32"></i><i style="--c:32"></i><i style="--c:32"></i><i style="--c:32"></i><i style="--c:32"></i><i style="--c:32"></i><i style="--c:32"></i><i style="--c:33"></i><i style="--c:33"></i><i style="--c:33"></i><i style="--c:33"></i><i style="--c:33"></i></div>
+    <p class="legend"><span class="u"></span>한 칸 = 10명</p>
+  </div>
+  <p class="src">19~64세 사무직 취업자 12만 4,931명 · 응답 후보 3,350명 · 시행 2,252명 중 사용경험자 1,433명(63.6%), 쿼터를 넘는 33명 제외</p>
+</section>
+
+<!-- 9 같은 설문 문항, 두 갈래의 응답 -->
+<section class="slide content s09" data-sec="2">
+  <h2>같은 설문 문항, 두 갈래의 응답</h2>
+  <p class="key">시뮬레이션을 먼저 끝내고, 그 뒤에 실제 조사 자료를 받아 비교함</p>
+  <div class="body">
+    <svg class="dg" viewBox="0 0 1728 660" width="1728" height="660" role="img" aria-label="같은 설문 문항을 시뮬레이션과 실제 조사 두 갈래로 묻고, 두 응답을 나란히 놓고 비교하는 설계">
+      <rect class="cd" x="564" y="6" width="600" height="100" rx="15"/>
+      <text class="t" x="864" y="69" text-anchor="middle">같은 설문 문항</text>
+
+      <path class="ln draw keep sim" data-at="1" pathLength="1" d="M774 106V146H414V184M400 170L414 184L428 170"/>
+      <g data-at="1" style="--d:.45s">
+        <rect class="cd" x="24" y="196" width="780" height="220" rx="15"/>
+        <rect class="sw sim" x="66" y="231" width="27" height="27" rx="4"/>
+        <text class="t sim" x="108" y="257">시뮬레이션</text>
+        <text class="t2" x="66" y="320">가상 응답자에게 AI 에이전트가 시행<tspan class="mo" dx="4">(2026년 8월)</tspan></text>
+        <text class="b" x="66" y="380">사용경험자 1,400명</text>
+      </g>
+
+      <path class="ln draw keep real" data-at="2" pathLength="1" d="M954 106V146H1314V184M1300 170L1314 184L1328 170"/>
+      <g data-at="2" style="--d:.45s">
+        <rect class="cd" x="924" y="196" width="780" height="220" rx="15"/>
+        <rect class="sw real" x="966" y="231" width="27" height="27" rx="4"/>
+        <text class="t" x="1008" y="257">실제 조사</text>
+        <text class="t2" x="966" y="320">사무직 1,398명이 응답<tspan class="mo" dx="4">(2026년 6월)</tspan></text>
+        <text class="b" x="966" y="380">사용경험자 1,267명</text>
+      </g>
+
+      <path class="ln draw keep sim" data-at="3" pathLength="1" d="M414 416V462H714V506M700 492L714 506L728 492"/>
+      <path class="ln draw keep real" data-at="3" pathLength="1" d="M1314 416V462H1014V506M1000 492L1014 506L1028 492"/>
+      <g data-at="3" style="--d:.45s">
+        <rect class="node pn" x="414" y="518" width="900" height="136" rx="12"/>
+        <text class="t" x="864" y="574" text-anchor="middle">나란히 놓고 비교</text>
+        <text class="t2" x="864" y="626" text-anchor="middle">문항별 응답 · 요인 사이 관계 · 집단차이</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 10 에이전트 팀: 리더 하나와 설문 에이전트들 -->
+<section class="slide content s10" data-sec="2" data-steps="3">
+  <h2>에이전트 팀: 리더 하나와 설문 에이전트들</h2>
+  <p class="key">리더가 10명씩 묶어 나눠 주고, 설문 에이전트가 한 명씩 면접함</p>
+  <div class="body">
+    <svg class="dg ret" viewBox="0 0 1728 130" width="1728" height="130" aria-hidden="true">
+      <g data-at="2"><path class="ln dash" d="M1080 116C1080 18 680 18 680 80"/><path class="ln" d="M665 67L680 82L695 67"/></g>
+    </svg>
+    <div class="st st1"><b>리더 에이전트</b><span>Claude Fable 5</span></div>
+    <div class="sheet b2"></div>
+    <div class="sheet b1"></div>
+    <div class="st st2"><b>설문 에이전트</b><span>Claude Sonnet 5</span></div>
+    <div class="st st3"><b>스스로 검증</b></div>
+    <div class="st st4"><b>리더 병합</b></div>
+    <div class="rail"></div>
+    <i class="tok" style="--k:0"></i><i class="tok" style="--k:1"></i><i class="tok" style="--k:2"></i>
+    <div class="say">
+      <span class="l1" data-at="1" data-until="1">배치 = 페르소나 10명</span>
+      <span class="l2" data-at="2" data-until="2">통과할 때까지 수정</span>
+      <span class="l3" data-at="3">응답 파일</span>
+    </div>
+  </div>
+  <p class="src">웨이브 한 번에 배치 32개(320명) · 연구진 검수 2회</p>
+</section>
+
+<!-- 11 간지: 실행은 어떻게 했나? -->
+<section class="slide chapter s11" data-sec="3">
+  <div class="no">3</div>
+  <div>
+    <h2>실행은 어떻게 했나?</h2>
+    <p class="sub">2026년 8월 17일 오후부터 18일 오전까지</p>
+  </div>
+</section>
+
+<!-- 12 처음 쓴 지시서에는 질문이 들어 있었음 -->
+<section class="slide content s12" data-sec="3">
+  <h2>처음 쓴 지시서에는 질문이 들어 있었음</h2>
+  <p class="key">한 명씩 맡길지 묶어서 맡길지, 파일럿 12명으로 비교해 확정함</p>
+  <div class="body">
+    <div class="doc sh">
+      <p class="fn">Survey_Inst.md</p>
+      <p class="t1">사무직 종사자 AI 활용 실태조사 설문 시뮬레이션</p>
+      <p class="t2">설문응답자 운영 방안</p>
+      <p class="li">아래 설문 시행 방법에 따르면 1400명 응답 규모, 각 응답자를 어떻게 처리할 것인지 에이전트 활용방안 고민 필요</p>
+      <div class="ask keep" data-at="1">
+        <p class="li in">1인 1에이전트 가능한가?</p>
+        <p class="li in">여러명을 한 에이전트로 처리하나? 등 고민 필요</p>
+      </div>
+      <p class="li in">팀 오케스트레이션의 리더는 Fable 5, Extra high effort로 지정,<br>응답 에이전트는 Sonnet5 Extra high로 지정</p>
+    </div>
+    <div class="res panel" data-at="2" data-fx="up">
+      <ul class="bullets">
+        <li>10명 묶음은 1인당 <em>토큰이 절반</em></li>
+        <li>응답 품질은 차이 없음</li>
+        <li>그래서 10명 묶음으로 확정함</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">파일럿 12명(10명 묶음 1개와 1명씩 맡긴 2개), 2026-08-17</p>
+</section>
+
+<!-- 13 설문이 실제로 돌아가는 화면 -->
+<section class="slide content s13" data-sec="3">
+  <h2>설문이 실제로 돌아가는 화면</h2>
+  <p class="key">웨이브 한 번에 배치 32개, 가상 응답자 320명, 14~18분</p>
+  <div class="body">
+    <div class="say panel">
+      <p class="who">리더 에이전트</p>
+      <p class="q">Wave 01이 실행 중입니다</p>
+      <p class="q">배치 32개(320명 시도),<br><b>동시 16개씩 2라운드</b>로<br>약 15분 예상입니다.</p>
+    </div>
+    <div class="win sh">
+      <p class="hd"><b>survey-field-wave</b><span>Field · 32 agents</span><span>0/32 agents · 2m48s</span></p>
+      <div class="units" style="--cols:16; --u:48px; --uh:42px; --gap:12px" role="img" aria-label="배치 32개를 동시 16개씩 두 번에 나눠 실행. 칸 하나가 배치 하나, 가상 응답자 10명"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="cap" data-at="1" data-fx="up">칸 하나 = 배치 하나 = 가상 응답자 10명</p>
+      <ol class="list">
+        <li><span>batch_01_c1_01</span><span>Sonnet 5 · 39.5k tok</span></li>
+        <li><span>batch_01_c1_02</span><span>Sonnet 5 · 39.5k tok</span></li>
+        <li><span>batch_01_c1_03</span><span>Sonnet 5 · 39.5k tok</span></li>
+        <li><span>batch_01_c1_04</span><span>Sonnet 5 · 39.5k tok</span></li>
+        <li><span>batch_01_c1_05</span><span>Sonnet 5 · 39.5k tok</span></li>
+        <li><span>batch_01_c1_06</span><span>Sonnet 5 · 39.5k tok</span></li>
+        <li><span>batch_01_c1_07</span><span>Sonnet 5 · 39.5k tok</span></li>
+        <li><span>batch_01_c1_08</span><span>Sonnet 5 · 39.5k tok</span></li>
+      </ol>
+      <p class="pg">1~8 / 32</p>
+    </div>
+  </div>
+  <p class="src">2026-08-17 웨이브 01 실행 화면을 옮겨 그림</p>
+</section>
+
+<!-- 14 일한 시간과 기다린 시간 -->
+<section class="slide content s14" data-sec="3" data-steps="2">
+  <h2>일한 시간과 기다린 시간</h2>
+  <div class="body">
+    <div class="big">
+      <span data-until="0">시작부터 끝까지 <em>20시간 41분</em></span>
+      <span data-at="1" data-until="1">일한 시간은 <em>3시간 40분</em></span>
+      <span data-at="2"><em>17시간</em>은 사용량 한도에 걸려 멈춰 있던 시간</span>
+    </div>
+    <div class="band" role="img" aria-label="8월 17일 14시 18분부터 8월 18일 10시 59분까지의 시간 띠. 일한 토막 다섯 개와 기다린 토막 네 개">
+      <i class="k" style="left:0px; width:116.96px"></i>
+      <i class="w" style="left:116.96px; width:250.64px"></i>
+      <i class="k" style="left:367.60px; width:54.30px"></i>
+      <i class="w" style="left:421.90px; width:363.42px"></i>
+      <i class="k" style="left:785.33px; width:54.30px"></i>
+      <i class="w" style="left:839.63px; width:446.97px"></i>
+      <i class="k" style="left:1286.60px; width:54.30px"></i>
+      <i class="w" style="left:1340.91px; width:362.03px"></i>
+      <i class="k" style="left:1702.94px; width:25.06px"></i>
+    </div>
+    <div class="lb" data-at="2" style="left:116.96px; width:250.64px"><span>15:42 ~ 18:42</span></div>
+    <div class="lb" data-at="2" style="left:421.90px; width:363.42px"><span>19:21 ~ 23:42</span></div>
+    <div class="lb long" data-at="2" style="left:839.63px; width:446.97px"><b>5시간 21분</b><span>00:21 ~ 05:42</span></div>
+    <div class="lb" data-at="2" style="left:1340.91px; width:362.03px"><span>06:21 ~ 10:41</span></div>
+    <p class="end a">8월 17일 14:18</p>
+    <p class="end z">8월 18일 10:59</p>
+    <p class="mid0" style="left:810.39px">8월 18일 00:00</p>
+  </div>
+  <p class="src">전체 약 20시간 41분 · 일한 시간 약 3시간 40분 · 멈춰 있던 시간 약 17시간 · 시뮬레이션 단계(계획부터 분석까지), 작업 이력에 기록된 시각 기준</p>
+</section>
+
+<!-- 15 그래서 휴대폰으로 이어서 시행 -->
+<section class="slide content s15" data-sec="3">
+  <h2>그래서 휴대폰으로 이어서 시행</h2>
+  <p class="key">5시간마다 사용량 제한, 풀리는 시각은 밤 11시 40분과 새벽 4시 40분</p>
+  <div class="body">
+    <div class="flow">
+      <div class="node ph">
+        <p class="tm">20:25</p>
+        <p class="rc">Remote control</p>
+        <div class="in keep" data-at="1">
+          <p class="msg">현재 누적: AI 사용자 415/1,400</p>
+          <p class="lim">You've hit your session limit · resets 11:40pm (Asia/Seoul) · progress saved</p>
+          <p class="box">Limit reached<br>Resets at 23:40</p>
+        </div>
+      </div>
+      <div class="node ph">
+        <p class="tm">23:43</p>
+        <p class="rc">Remote control</p>
+        <div class="in keep" data-at="2">
+          <p class="me">세션 토큰 소진 이후 멈췄어. 이어서 재개하자.</p>
+          <p class="msg">재개합니다. wave 03의 실제 저장 상태를 확인하고(이전처럼 “실패” 배치 중 일부는 파일이 저장됐을 수 있습니다), 누락분과 wave 04를 함께 실행하겠습니다.</p>
+        </div>
+      </div>
+      <div class="node ph">
+        <p class="tm">05:45</p>
+        <p class="rc">Remote control</p>
+        <div class="in keep" data-at="3">
+          <p class="lim">You've hit your session limit · resets 4:40am (Asia/Seoul) · progress saved</p>
+          <p class="at">05:44</p>
+          <p class="me">세션 토큰 소진 이후 멈췄어. 이어서 재개하자.</p>
+          <p class="msg">재개합니다.<br>wave 05 저장 상태를 확인하고<br>wave 06을 이어가겠습니다.</p>
+        </div>
+      </div>
+    </div>
+    <p class="cap">20:25에 확인한 화면</p>
+  </div>
+  <p class="src">2026-08-17~18 휴대폰 앱의 원격(Remote control) 화면을 옮겨 그림</p>
+</section>
+
+<!-- 16 멈춰도 이어 갈 수 있었던 이유 -->
+<section class="slide content s16" data-sec="3">
+  <h2>멈춰도 이어 갈 수 있었던 이유</h2>
+  <p class="key">대화가 멈춰도 어디까지 했는지는 파일에 남음</p>
+  <div class="body">
+    <div class="cards">
+      <div class="card" data-at="1" data-fx="up">
+        <h3>웨이브마다 작업 이력 기록</h3>
+        <ul class="bullets">
+          <li>시각, 걸린 시간, 토큰, 한 일을 적음</li>
+          <li>어디까지 했는지가 파일에 남음</li>
+        </ul>
+        <p class="ex">소요시간: wave 04 실행 약 18분 (23:44 → 00:02)</p>
+      </div>
+      <div class="card" data-at="2" data-fx="up">
+        <h3>응답은 파일로 먼저 저장</h3>
+        <ul class="bullets">
+          <li>설문 에이전트가 보고 전에 파일부터 씀</li>
+          <li>“실패” <em>6개 중 4개</em>는 파일이 남아 있었음</li>
+        </ul>
+        <div class="units doc" style="--cols:6; --u:60px; --uh:80px; --gap:18px" role="img" aria-label="실패로 보고된 배치 6개 가운데 파일이 남은 4개"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="card panel" data-at="3" data-fx="up">
+        <h3>비우기 전 점검, “세션시작”</h3>
+        <ul class="bullets">
+          <li>대화를 비우기 전에<br>결과물과 이력을 점검</li>
+          <li>새 대화는 “세션시작” 한마디로 이어 감</li>
+        </ul>
+      </div>
+    </div>
+    <p class="after" data-at="3" data-fx="up">그 뒤로</p>
+  </div>
+  <p class="src">“실패” 6개 중 4개는 웨이브 01의 기록</p>
+</section>
+
+<!-- 17 얼마나 들었나 -->
+<section class="slide content s17" data-sec="3">
+  <h2>얼마나 들었나</h2>
+  <p class="key">계획부터 보고서 집필까지 6단계 합계, 한도 대기 17시간은 별도</p>
+  <div class="body">
+    <div class="nums">
+      <div class="n"><b><small>약</small> 16시간 40분</b><span>실제로 일한 시간</span></div>
+      <div class="n"><b><small>약</small> 3,330만 토큰</b><span>AI가 읽고 쓴 글의 양</span></div>
+      <div class="n"><b><small>약</small> $275</b><span>API 정가로 환산한 상한,<br>약 37만 원</span></div>
+    </div>
+    <p class="takeaway">분석에 쓴 1,400명 기준 1인당 약 $0.2</p>
+  </div>
+  <p class="src">구독제로 수행해 실제 청구액이 아님 · 환율 1,338원 기준 · 2026-09-03까지의 집계</p>
+</section>
+
+<!-- 18 그래서 결과는? -->
+<section class="slide chapter s18" data-sec="4">
+  <div class="no">4</div>
+  <div>
+    <h2>그래서 결과는?</h2>
+    <p class="sub">실제 조사 사용경험자 1,267명과 시뮬레이션 1,400명</p>
+  </div>
+</section>
+
+<!-- 19 문항 평균의 높낮이는 닮았음 -->
+<section class="slide content s19" data-sec="4" data-steps="2">
+  <h2>문항 평균의 높낮이는 닮았음</h2>
+  <div class="body">
+    <div class="big">
+      <span data-until="0">점 하나가 문항 하나,<br>5점 척도 <em>65문항</em></span>
+      <span data-at="1" data-until="1">문항 평균의 높낮이,<br>상관 <em>.84</em></span>
+      <span data-at="2">65개 중 <em>42개</em>는<br>시뮬레이션이 더 낮음</span>
+    </div>
+    <div class="fig">
+
+<svg class="chart" viewBox="0 0 1728 732" width="1728" height="732" role="img" aria-label="5점 척도 65문항의 문항별 평균. 가로 시뮬레이션 평균, 세로 실제 조사 평균. 상관 .84, 65개 중 42개는 실제 조사가 더 높음">
+<line class="axis" x1="920" y1="48" x2="920" y2="648"/><line class="axis" x1="920" y1="648" x2="1520" y2="648"/>
+<line class="axis" x1="920.0" y1="648" x2="920.0" y2="657"/><line class="axis" x1="920" y1="648.0" x2="911" y2="648.0"/>
+<text class="tick" x="920.0" y="692" text-anchor="middle">2.0</text>
+<text class="tick" x="902" y="658.0" text-anchor="end">2.0</text>
+<line class="axis" x1="1040.0" y1="648" x2="1040.0" y2="657"/><line class="axis" x1="920" y1="528.0" x2="911" y2="528.0"/>
+<text class="tick" x="1040.0" y="692" text-anchor="middle">2.5</text>
+<text class="tick" x="902" y="538.0" text-anchor="end">2.5</text>
+<line class="axis" x1="1160.0" y1="648" x2="1160.0" y2="657"/><line class="axis" x1="920" y1="408.0" x2="911" y2="408.0"/>
+<text class="tick" x="1160.0" y="692" text-anchor="middle">3.0</text>
+<text class="tick" x="902" y="418.0" text-anchor="end">3.0</text>
+<line class="axis" x1="1280.0" y1="648" x2="1280.0" y2="657"/><line class="axis" x1="920" y1="288.0" x2="911" y2="288.0"/>
+<text class="tick" x="1280.0" y="692" text-anchor="middle">3.5</text>
+<text class="tick" x="902" y="298.0" text-anchor="end">3.5</text>
+<line class="axis" x1="1400.0" y1="648" x2="1400.0" y2="657"/><line class="axis" x1="920" y1="168.0" x2="911" y2="168.0"/>
+<text class="tick" x="1400.0" y="692" text-anchor="middle">4.0</text>
+<text class="tick" x="902" y="178.0" text-anchor="end">4.0</text>
+<line class="axis" x1="1520.0" y1="648" x2="1520.0" y2="657"/><line class="axis" x1="920" y1="48.0" x2="911" y2="48.0"/>
+<text class="tick" x="1520.0" y="692" text-anchor="middle">4.5</text>
+<text class="tick" x="902" y="58.0" text-anchor="end">4.5</text>
+<path class="diag" d="M920.0 648.0L1520.0 48.0"/>
+<text class="note" x="1538" y="58">두 평균이 같음</text>
+<text class="ttl" x="854" y="26">실제 조사 평균</text>
+<text class="ttl s2" x="1220" y="728" text-anchor="middle">시뮬레이션 평균</text>
+<g class="dots">
+<circle class="dn" cx="1271.8" cy="298.3" r="12" style="--i:33"/>
+<circle class="dn" cx="1289.4" cy="361.2" r="12" style="--i:37"/>
+<circle class="dn" cx="1298.7" cy="298.6" r="12" style="--i:41"/>
+<circle class="dn" cx="1309.3" cy="312.5" r="12" style="--i:43"/>
+<circle class="dn" cx="1309.3" cy="258.7" r="12" style="--i:44"/>
+<circle class="dn" cx="1341.0" cy="273.6" r="12" style="--i:46"/>
+<circle class="dn" cx="1351.0" cy="231.8" r="12" style="--i:47"/>
+<circle class="dn" cx="1351.8" cy="266.9" r="12" style="--i:48"/>
+<circle class="dn" cx="1353.4" cy="239.8" r="12" style="--i:49"/>
+<circle class="dn" cx="1357.0" cy="281.8" r="12" style="--i:50"/>
+<circle class="dn" cx="1361.4" cy="216.7" r="12" style="--i:51"/>
+<circle class="dn" cx="1372.9" cy="290.9" r="12" style="--i:53"/>
+<circle class="dn" cx="1384.6" cy="211.4" r="12" style="--i:54"/>
+<circle class="dn" cx="1385.4" cy="197.3" r="12" style="--i:55"/>
+<circle class="dn" cx="1385.8" cy="235.4" r="12" style="--i:56"/>
+<circle class="dn" cx="1392.1" cy="281.8" r="12" style="--i:57"/>
+<circle class="dn" cx="1398.3" cy="226.8" r="12" style="--i:58"/>
+<circle class="dn" cx="1403.1" cy="198.5" r="12" style="--i:59"/>
+<circle class="dn" cx="1406.2" cy="188.4" r="12" style="--i:60"/>
+<circle class="dn" cx="1407.0" cy="195.4" r="12" style="--i:61"/>
+<circle class="dn" cx="1429.5" cy="142.8" r="12" style="--i:62"/>
+<circle class="dn" cx="1430.2" cy="186.7" r="12" style="--i:63"/>
+<circle class="dn" cx="1471.0" cy="146.2" r="12" style="--i:64"/>
+<circle class="up" cx="940.2" cy="399.8" r="12" style="--i:0"/>
+<circle class="up" cx="960.1" cy="400.3" r="12" style="--i:1"/>
+<circle class="up" cx="962.2" cy="417.8" r="12" style="--i:2"/>
+<circle class="up" cx="968.0" cy="432.2" r="12" style="--i:3"/>
+<circle class="up" cx="971.8" cy="406.1" r="12" style="--i:4"/>
+<circle class="up" cx="1004.2" cy="395.0" r="12" style="--i:5"/>
+<circle class="up" cx="1009.3" cy="396.2" r="12" style="--i:6"/>
+<circle class="up" cx="1016.0" cy="394.6" r="12" style="--i:7"/>
+<circle class="up" cx="1040.7" cy="392.4" r="12" style="--i:8"/>
+<circle class="up" cx="1043.4" cy="314.9" r="12" style="--i:9"/>
+<circle class="up" cx="1114.4" cy="326.4" r="12" style="--i:10"/>
+<circle class="up" cx="1135.8" cy="265.2" r="12" style="--i:11"/>
+<circle class="up" cx="1140.6" cy="275.5" r="12" style="--i:12"/>
+<circle class="up" cx="1144.4" cy="306.7" r="12" style="--i:13"/>
+<circle class="up" cx="1161.0" cy="345.8" r="12" style="--i:14"/>
+<circle class="up" cx="1175.6" cy="345.8" r="12" style="--i:15"/>
+<circle class="up" cx="1183.8" cy="247.4" r="12" style="--i:16"/>
+<circle class="up" cx="1188.1" cy="250.1" r="12" style="--i:17"/>
+<circle class="up" cx="1189.0" cy="256.1" r="12" style="--i:18"/>
+<circle class="up" cx="1200.6" cy="259.2" r="12" style="--i:19"/>
+<circle class="up" cx="1213.5" cy="250.1" r="12" style="--i:20"/>
+<circle class="up" cx="1216.2" cy="251.3" r="12" style="--i:21"/>
+<circle class="up" cx="1217.8" cy="224.9" r="12" style="--i:22"/>
+<circle class="up" cx="1218.1" cy="262.8" r="12" style="--i:23"/>
+<circle class="up" cx="1219.5" cy="262.1" r="12" style="--i:24"/>
+<circle class="up" cx="1224.6" cy="274.6" r="12" style="--i:25"/>
+<circle class="up" cx="1232.2" cy="301.0" r="12" style="--i:26"/>
+<circle class="up" cx="1233.4" cy="277.0" r="12" style="--i:27"/>
+<circle class="up" cx="1238.2" cy="237.6" r="12" style="--i:28"/>
+<circle class="up" cx="1253.6" cy="277.9" r="12" style="--i:29"/>
+<circle class="up" cx="1253.8" cy="296.6" r="12" style="--i:30"/>
+<circle class="up" cx="1260.8" cy="272.9" r="12" style="--i:31"/>
+<circle class="up" cx="1268.5" cy="220.6" r="12" style="--i:32"/>
+<circle class="up" cx="1273.5" cy="285.8" r="12" style="--i:34"/>
+<circle class="up" cx="1275.4" cy="211.9" r="12" style="--i:35"/>
+<circle class="up" cx="1283.4" cy="181.0" r="12" style="--i:36"/>
+<circle class="up" cx="1295.8" cy="253.9" r="12" style="--i:38"/>
+<circle class="up" cx="1296.6" cy="216.0" r="12" style="--i:39"/>
+<circle class="up" cx="1298.2" cy="261.1" r="12" style="--i:40"/>
+<circle class="up" cx="1306.4" cy="233.5" r="12" style="--i:42"/>
+<circle class="up" cx="1333.0" cy="231.6" r="12" style="--i:45"/>
+<circle class="up" cx="1371.0" cy="184.6" r="12" style="--i:52"/>
+</g>
+</svg>
+
+    </div>
+  </div>
+  <p class="src">실제 조사 사용경험자 1,267명, 시뮬레이션 1,400명 · 5점 척도 65문항의 문항별 평균 · 두 자료의 상관 .84</p>
+</section>
+
+<!-- 20 다만 응답 수준은 달랐음 -->
+<section class="slide content s20" data-sec="4">
+  <h2>다만 응답 수준은 달랐음</h2>
+  <p class="key">차이를 무시할 수 있는 문항은 65개 중 11개, 조직 환경 영역이 가장 큼</p>
+  <div class="body">
+    <div class="fig">
+
+<svg class="chart" viewBox="0 0 1728 456" width="1728" height="456" role="img" aria-label="영역별 효과 크기. 리터러시·인식 .25, 사용 실태·효과·변화 .51, 불안·격차 인식 .56, 조직 환경 .71. 65문항 평균 .46">
+<line class="axis" x1="432" y1="73" x2="432" y2="433"/>
+<text class="nm" x="0" y="131">리터러시·인식</text>
+<path class="bar s4" d="M432.0 91.0H776.0Q782.0 91.0 782.0 97.0V139.0Q782.0 145.0 776.0 145.0H432.0Z"/>
+<text class="val" x="800.0" y="131.0" text-anchor="start">.25</text>
+<text class="nm" x="0" y="221">사용 실태·효과·변화</text>
+<path class="bar s4" d="M432.0 181.0H1140.0Q1146.0 181.0 1146.0 187.0V229.0Q1146.0 235.0 1140.0 235.0H432.0Z"/>
+<text class="val" x="1164.0" y="221.0" text-anchor="start">.51</text>
+<text class="nm" x="0" y="311">불안·격차 인식</text>
+<path class="bar s4" d="M432.0 271.0H1210.0Q1216.0 271.0 1216.0 277.0V319.0Q1216.0 325.0 1210.0 325.0H432.0Z"/>
+<text class="val" x="1234.0" y="311.0" text-anchor="start">.56</text>
+<text class="nm hl" x="0" y="401">조직 환경</text>
+<path class="bar s3" d="M432.0 361.0H1420.0Q1426.0 361.0 1426.0 367.0V409.0Q1426.0 415.0 1420.0 415.0H432.0Z"/>
+<text class="val" x="1444.0" y="401.0" text-anchor="start">.71</text>
+<line class="ref" x1="1076.0" y1="64" x2="1076.0" y2="433"/>
+<text class="rl" x="1076.0" y="46" text-anchor="middle">65문항 평균 .46</text>
+</svg>
+
+    </div>
+    <p class="sd" data-at="1" data-fx="up">응답자끼리 차이도 작음: 표준편차 <b class="r">.79</b> 대 <b class="s">.60</b><span class="lgd"><i class="r"></i>실제 조사<i class="s"></i>시뮬레이션</span></p>
+  </div>
+  <p class="src">효과 크기 = 두 자료의 평균 차이를 표준편차로 나눈 값(문항별 절댓값의 평균) · 표준편차는 65문항의 중앙값</p>
+</section>
+
+<!-- 21 요인 사이 관계의 방향은 대체로 일치 -->
+<section class="slide content s21" data-sec="4">
+  <h2>요인 사이 관계의 방향은 대체로 일치</h2>
+  <p class="key">리터러시와 조직지원이 높을수록 많이 씀. 다만 크기는 더 크게 나옴</p>
+  <div class="body">
+    <div class="fig">
+
+<svg class="chart" viewBox="0 0 1728 520" width="1728" height="520" role="img" aria-label="회귀계수. 조직지원 → 사용강도: 실제 조사 .324, 시뮬레이션 .341. AI 리터러시 → 사용강도: 실제 조사 .618, 시뮬레이션 1.460">
+<g class="lg"><rect class="sw s1" x="24" y="6" width="27" height="27" rx="4"/><text x="63" y="30">실제 조사</text><rect class="sw s2" x="246" y="6" width="27" height="27" rx="4"/><text x="285" y="30">시뮬레이션</text></g>
+<line class="axis" x1="24" y1="470" x2="1524.0" y2="470"/>
+<line class="axis" x1="24.0" y1="470" x2="24.0" y2="479"/>
+<text class="tick" x="24.0" y="516" text-anchor="middle">0</text>
+<line class="axis" x1="524.0" y1="470" x2="524.0" y2="479"/>
+<text class="tick" x="524.0" y="516" text-anchor="middle">.5</text>
+<line class="axis" x1="1024.0" y1="470" x2="1024.0" y2="479"/>
+<text class="tick" x="1024.0" y="516" text-anchor="middle">1.0</text>
+<line class="axis" x1="1524.0" y1="470" x2="1524.0" y2="479"/>
+<text class="tick" x="1524.0" y="516" text-anchor="middle">1.5</text>
+<g class="pair" data-at="1">
+<text class="pn" x="24" y="108">조직지원 → 사용강도</text>
+<path class="bar s1" d="M24.0 123.0H342.0Q348.0 123.0 348.0 129.0V171.0Q348.0 177.0 342.0 177.0H24.0Z"/>
+<text class="val" x="366.0" y="163.0" text-anchor="start">.324</text>
+<path class="bar s2" d="M24.0 186.0H359.0Q365.0 186.0 365.0 192.0V234.0Q365.0 240.0 359.0 240.0H24.0Z"/>
+<text class="val s2" x="383.0" y="226.0" text-anchor="start">.341</text>
+</g>
+<g class="pair" data-at="2">
+<text class="pn" x="24" y="316">AI 리터러시 → 사용강도</text>
+<path class="bar s1" d="M24.0 331.0H636.0Q642.0 331.0 642.0 337.0V379.0Q642.0 385.0 636.0 385.0H24.0Z"/>
+<text class="val" x="660.0" y="371.0" text-anchor="start">.618</text>
+<path class="bar s2" d="M24.0 394.0H1478.0Q1484.0 394.0 1484.0 400.0V442.0Q1484.0 448.0 1478.0 448.0H24.0Z"/>
+<text class="val s2" x="1502.0" y="434.0" text-anchor="start">1.460</text>
+</g>
+</svg>
+
+    </div>
+    <p class="more" data-at="2" data-fx="up" style="--d:.5s">계수 34개의 상관 .77 · 설명력은 시뮬레이션이 1.9~6.8배</p>
+  </div>
+  <p class="src">회귀계수(OLS). 조직지원은 모형 2, AI 리터러시는 모형 1의 값 · 상관 .77은 OLS 모형 5개의 설명변수 항 34개</p>
+</section>
+
+<!-- 22 AI 불안: 방향이 반대로 나온 관계 -->
+<section class="slide content s22" data-sec="4" data-steps="2">
+  <h2>AI 불안: 방향이 반대로 나온 관계</h2>
+  <div class="body">
+    <div class="big">
+      <span data-until="0">가설: “불안할수록 덜 쓴다”</span>
+      <span class="s" data-at="1" data-until="1">시뮬레이션 <em>-.568</em>, 가설과 같은 방향</span>
+      <span class="r" data-at="2">실제 조사 <em>.080</em>, 약하지만 반대 방향</span>
+    </div>
+    <div class="fig">
+
+<svg class="chart" viewBox="0 0 1728 392" width="1728" height="392" role="img" aria-label="AI 불안이 사용강도에 주는 영향의 회귀계수. 실제 조사 .080(0의 오른쪽), 시뮬레이션 -.568(0의 왼쪽)">
+<path class="dir" d="M198.0 30H144.0M158.0 16L144.0 30L158.0 44"/>
+<text class="side" x="216.0" y="41">불안할수록 덜 씀</text>
+<path class="dir" d="M1530.0 30H1584.0M1570.0 16L1584.0 30L1570.0 44"/>
+<text class="side" x="1512.0" y="41" text-anchor="end">불안할수록 더 씀</text>
+<line class="axis" x1="144.0" y1="330" x2="1584.0" y2="330"/>
+<line class="axis" x1="144.0" y1="330" x2="144.0" y2="339"/>
+<text class="tick" x="144.0" y="376" text-anchor="middle">-.6</text>
+<line class="axis" x1="504.0" y1="330" x2="504.0" y2="339"/>
+<text class="tick" x="504.0" y="376" text-anchor="middle">-.3</text>
+<line class="axis" x1="864.0" y1="330" x2="864.0" y2="339"/>
+<text class="tick" x="864.0" y="376" text-anchor="middle">0</text>
+<line class="axis" x1="1224.0" y1="330" x2="1224.0" y2="339"/>
+<text class="tick" x="1224.0" y="376" text-anchor="middle">.3</text>
+<line class="axis" x1="1584.0" y1="330" x2="1584.0" y2="339"/>
+<text class="tick" x="1584.0" y="376" text-anchor="middle">.6</text>
+<g class="pair sim" data-at="1">
+<path class="bar s2" d="M864.0 213.0H188.4Q182.4 213.0 182.4 219.0V261.0Q182.4 267.0 188.4 267.0H864.0Z"/>
+<text class="val s2" x="164.4" y="253.0" text-anchor="end">-.568</text>
+<rect class="sw s2" x="888" y="226" width="27" height="27" rx="4"/><text class="nm s2" x="927" y="251">시뮬레이션</text>
+</g>
+<g class="pair real" data-at="2">
+<path class="bar s1" d="M864.0 123.0H954.0Q960.0 123.0 960.0 129.0V171.0Q960.0 177.0 954.0 177.0H864.0Z"/>
+<text class="val" x="978.0" y="163.0" text-anchor="start">.080</text>
+<rect class="sw s1" x="688" y="136" width="27" height="27" rx="4"/><text class="nm" x="840" y="161" text-anchor="end">실제 조사</text>
+</g>
+<line class="zero" x1="864" y1="87" x2="864" y2="330"/>
+</svg>
+
+    </div>
+  </div>
+  <p class="src">가설: 불안할수록 덜 쓴다 · AI 불안 → 사용강도의 회귀계수(모형 2) · 실제 조사 .080은 p&lt;.05에서 유의</p>
+</section>
+
+<!-- 23 실제가 통념과 다르면 통념 쪽으로 응답 -->
+<section class="slide content s23" data-sec="4">
+  <h2>실제가 통념과 다르면 통념 쪽으로 응답</h2>
+  <p class="key">연령대별 보안·윤리 인식(B-1-4), 5점 척도 평균</p>
+  <div class="body">
+    <div class="fig">
+
+<svg class="chart" viewBox="0 0 1728 600" width="1728" height="600" role="img" aria-label="연령대별 보안·윤리 인식 평균. 20대 이하, 30대, 40대, 50대 이상 순. 실제 조사 4.02, 3.73, 3.74, 3.76. 시뮬레이션 3.47, 3.72, 3.77, 3.89">
+<g class="lg"><rect class="sw s1" x="24" y="6" width="27" height="27" rx="4"/><text x="63" y="30">실제 조사</text><rect class="sw s2" x="246" y="6" width="27" height="27" rx="4"/><text x="285" y="30">시뮬레이션</text></g>
+<line class="axis" x1="132" y1="88" x2="132" y2="500"/><line class="axis" x1="132" y1="500" x2="1692" y2="500"/>
+<line class="axis" x1="123" y1="500.0" x2="132" y2="500.0"/>
+<text class="tick" x="114" y="510.0" text-anchor="end">3.0</text>
+<line class="axis" x1="123" y1="366.7" x2="132" y2="366.7"/>
+<text class="tick" x="114" y="376.7" text-anchor="end">3.4</text>
+<line class="axis" x1="123" y1="233.3" x2="132" y2="233.3"/>
+<text class="tick" x="114" y="243.3" text-anchor="end">3.8</text>
+<line class="axis" x1="123" y1="100.0" x2="132" y2="100.0"/>
+<text class="tick" x="114" y="110.0" text-anchor="end">4.2</text>
+<text class="xl" x="312" y="546" text-anchor="middle">20대 이하</text>
+<text class="xl" x="712" y="546" text-anchor="middle">30대</text>
+<text class="xl" x="1112" y="546" text-anchor="middle">40대</text>
+<text class="xl" x="1512" y="546" text-anchor="middle">50대 이상</text>
+<path class="ln s2 draw keep" data-at="1" pathLength="1" d="M312 343.3L712 260.0L1112 243.3L1512 203.3"/>
+<path class="ln s1 draw keep" data-at="2" pathLength="1" d="M312 160.0L712 256.7L1112 253.3L1512 246.7"/>
+<g class="ser" data-at="1" style="--d:.9s">
+<circle class="pt s2" cx="312" cy="343.3" r="7"/>
+<text class="val s2" x="312" y="391.3" text-anchor="middle">3.47</text>
+<circle class="pt s2" cx="712" cy="260.0" r="7"/>
+<text class="val s2" x="712" y="308.0" text-anchor="middle">3.72</text>
+<circle class="pt s2" cx="1112" cy="243.3" r="7"/>
+<text class="val s2" x="1112" y="219.3" text-anchor="middle">3.77</text>
+<circle class="pt s2" cx="1512" cy="203.3" r="7"/>
+<text class="val s2" x="1512" y="179.3" text-anchor="middle">3.89</text>
+</g>
+<g class="ser" data-at="2" style="--d:.9s">
+<circle class="pt s1" cx="312" cy="160.0" r="13"/>
+<text class="val hl" x="286" y="174.0" text-anchor="end">4.02</text>
+<circle class="pt s1 ring" cx="712" cy="256.7" r="14"/>
+<text class="val" x="712" y="232.7" text-anchor="middle">3.73</text>
+<circle class="pt s1" cx="1112" cy="253.3" r="7"/>
+<text class="val" x="1112" y="301.3" text-anchor="middle">3.74</text>
+<circle class="pt s1" cx="1512" cy="246.7" r="7"/>
+<text class="val" x="1512" y="294.7" text-anchor="middle">3.76</text>
+</g>
+<text class="tg" data-at="2" style="--d:1.2s" x="343" y="158.0">실제 조사는 20대 이하가 가장 높음</text>
+</svg>
+
+    </div>
+  </div>
+  <p class="src">실제 조사 사용경험자 1,267명, 시뮬레이션 1,400명 · AI 리터러시의 보안·윤리 인식(B-1-4)</p>
+</section>
+
+<!-- 24 응답하는 모습도 사람과 달랐음 -->
+<section class="slide content s24" data-sec="4">
+  <h2>응답하는 모습도 사람과 달랐음</h2>
+  <p class="key">가장 많이 쓰는 도구와 자유의견에서 차이가 뚜렷함</p>
+  <div class="body">
+    <div class="fig">
+
+<svg class="chart" viewBox="0 0 1728 520" width="1728" height="520" role="img" aria-label="실제 조사와 시뮬레이션의 응답 모습. ChatGPT를 1순위로 꼽은 비율: 실제 조사 59.1%, 시뮬레이션 98.6%. 자유의견에 ‘없음’과 같이 응답한 비율: 실제 조사 60.6%, 시뮬레이션 2.2%">
+<g class="lg"><rect class="sw s1" x="24" y="6" width="27" height="27" rx="4"/><text x="63" y="30">실제 조사</text><rect class="sw s2" x="246" y="6" width="27" height="27" rx="4"/><text x="285" y="30">시뮬레이션</text></g>
+<line class="axis" x1="24" y1="470" x2="1424.0" y2="470"/>
+<line class="axis" x1="24.0" y1="470" x2="24.0" y2="479"/>
+<text class="tick" x="24.0" y="516" text-anchor="middle">0%</text>
+<line class="axis" x1="724.0" y1="470" x2="724.0" y2="479"/>
+<text class="tick" x="724.0" y="516" text-anchor="middle">50%</text>
+<line class="axis" x1="1424.0" y1="470" x2="1424.0" y2="479"/>
+<text class="tick" x="1424.0" y="516" text-anchor="middle">100%</text>
+<g class="pair">
+<text class="pn" x="24" y="108">ChatGPT를 1순위로 꼽은 비율</text>
+<path class="bar s1" d="M24.0 123.0H845.4Q851.4 123.0 851.4 129.0V171.0Q851.4 177.0 845.4 177.0H24.0Z"/>
+<text class="val" x="869.4" y="163.0" text-anchor="start">59.1%</text>
+<path class="bar s2" d="M24.0 186.0H1398.4Q1404.4 186.0 1404.4 192.0V234.0Q1404.4 240.0 1398.4 240.0H24.0Z"/>
+<text class="val s2" x="1422.4" y="226.0" text-anchor="start">98.6%</text>
+</g>
+<g class="pair" data-at="1">
+<text class="pn" x="24" y="316">자유의견에 ‘없음’과 같이 응답한 비율</text>
+<path class="bar s1" d="M24.0 331.0H866.4Q872.4 331.0 872.4 337.0V379.0Q872.4 385.0 866.4 385.0H24.0Z"/>
+<text class="val" x="890.4" y="371.0" text-anchor="start">60.6%</text>
+<path class="bar s2" d="M24.0 394.0H48.8Q54.8 394.0 54.8 400.0V442.0Q54.8 448.0 48.8 448.0H24.0Z"/>
+<text class="val s2" x="72.8" y="434.0" text-anchor="start">2.2%</text>
+</g>
+</svg>
+
+    </div>
+  </div>
+  <p class="src">실제 조사 사용경험자 1,267명, 시뮬레이션 1,400명</p>
+</section>
+
+<!-- 25 간지 5: 한계는 무엇인가? -->
+<section class="slide chapter s25" data-sec="5">
+  <div class="no">5</div>
+  <div>
+    <h2>한계는 무엇인가?</h2>
+    <p class="sub">일치한 것, 달랐던 것, 그리고 그 까닭</p>
+  </div>
+</section>
+
+<!-- 26 일치한 것과 달랐던 것 -->
+<section class="slide content s26" data-sec="5">
+  <h2>일치한 것과 달랐던 것</h2>
+  <p class="key">높낮이와 방향은 대체로 일치, 수준과 크기와 불안은 다름</p>
+  <div class="body">
+    <div class="mid">
+      <div class="cols">
+        <div class="col a">
+          <h3>대체로 일치한 것</h3>
+          <ul class="bullets">
+            <li>문항별 응답 평균의 높낮이</li>
+            <li>주요 요인의 관계 방향</li>
+            <li>학력, 조직규모, 소득에 따른 집단차이의 순서</li>
+          </ul>
+        </div>
+        <div class="col b" data-at="1" data-fx="up">
+          <h3>다르게 나타난 것</h3>
+          <ul class="bullets">
+            <li>응답 수준과 효과의 크기</li>
+            <li>부담과 불안이 포함된 관계</li>
+            <li>연령, 근속연수, 조직유형에 따른 집단차이</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 왜 달랐을까 -->
+<section class="slide content s27" data-sec="5">
+  <h2>왜 달랐을까</h2>
+  <p class="key">페르소나에는 생성형 AI를 활용하며 겪는 경험이 담겨 있지 않음</p>
+  <div class="body">
+    <div class="cards">
+      <div class="card" data-at="1" data-fx="up">
+        <h3>없는 정보는 추론</h3>
+        <ul class="bullets">
+          <li>조직 정보와 소득은<br>데이터 셋에 없음</li>
+          <li>페르소나 서술을 근거로 추론</li>
+          <li>조직 환경 영역의 효과 크기 .71</li>
+        </ul>
+      </div>
+      <div class="card" data-at="2" data-fx="up">
+        <h3>응답이 지나치게 일관됨</h3>
+        <ul class="bullets">
+          <li>표준편차 .79 대 .60</li>
+          <li>시뮬레이션에서 유의한 590쌍 중<br>276쌍은 실제 조사에서<br>확인되지 않음</li>
+        </ul>
+      </div>
+      <div class="card" data-at="3" data-fx="up">
+        <h3>대조해야 알 수 있음</h3>
+        <ul class="bullets">
+          <li>어디가 일치하는지는<br>실제 조사와 대조해야 확인됨</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 간지 6: 앞으로 어디에 써먹을 수 있나? -->
+<section class="slide chapter s28" data-sec="6">
+  <div class="no">6</div>
+  <div>
+    <h2>앞으로 어디에 써먹을 수 있나?</h2>
+    <p class="sub">연구, 그리고 그 밖</p>
+  </div>
+</section>
+
+<!-- 29 설문 연구에서 써 볼 만한 자리 -->
+<section class="slide content s29" data-sec="6" data-steps="2">
+  <h2>설문 연구에서 써 볼 만한 자리</h2>
+  <p class="key">조건: 실제 조사와 유사하게 나온 영역에 한함</p>
+  <div class="body">
+    <div class="flow">
+      <div class="node n1"><b>문항 개발</b></div>
+      <div class="node n2"><b>파일럿</b></div>
+      <div class="node n3"><b>문항 수정</b></div>
+      <div class="node n4"><b>실제 조사</b></div>
+      <div class="node n5"><b>결과 분석</b></div>
+    </div>
+    <div class="tags">
+      <p class="sim t1" data-at="1" data-fx="up">가설 탐색<br>후속 조사 설계</p>
+      <p class="sim t2" data-at="1" data-fx="up" style="--d:.08s">문항 사전 점검</p>
+      <p class="sim t3" data-at="1" data-fx="up" style="--d:.16s">빠진 보기 찾기</p>
+      <p class="real t4" data-at="2" data-fx="up">평균과 비율의 수준<br>부담과 불안<br>표본 크기 설계의 근거</p>
+      <p class="real t5" data-at="2" data-fx="up" style="--d:.08s">결론은<br>실제 조사 자료로</p>
+    </div>
+    <div class="legend"><span class="real"><i></i>실제 조사</span><span class="sim"><i></i>시뮬레이션</span></div>
+    <div class="big">
+      <span data-until="0">어디까지 쓰고, 어디부터 실제 조사인가?</span>
+      <span data-at="1" data-until="1">실제 조사에 앞서 보조로 써 볼 만함</span>
+      <span data-at="2">수준, 크기, 불안은 실제 조사가 맡음</span>
+    </div>
+  </div>
+</section>
+
+<!-- 30 더 해 볼 수 있는 것: 국제 비교, 행정 -->
+<section class="slide content s30" data-sec="6">
+  <h2>더 해 볼 수 있는 것: 국제 비교, 행정</h2>
+  <p class="key">아직 해 보지 않은 생각. 어느 쪽이든 대조할 실제 자료가 있어야 함</p>
+  <div class="body">
+    <div class="cards two">
+      <div class="card" data-at="1" data-fx="up">
+        <h3>국제 비교</h3>
+        <ul class="bullets">
+          <li>같은 방식의 페르소나 데이터 셋이<br><em>12개국</em>에 공개됨(2026년 12월 기준)</li>
+          <li>다만 나라마다 항목이 다름</li>
+        </ul>
+      </div>
+      <div class="card panel" data-at="2" data-fx="up">
+        <h3>행정</h3>
+        <ul class="bullets">
+          <li>시민 대상 서비스를 설계할 때<br>참고 자료로 써 볼 수 있음</li>
+          <li>보고서에 없는 발표자의 생각임</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 맺음: 활용할 수 있을까? -->
+<section class="slide closing s31" data-sec="6">
+  <div class="event">국가인공지능전략위원회 × 공공AX네트워크 언컨퍼런스</div>
+  <div class="main">
+    <div class="thanks">활용할 수 있을까?</div>
+    <p class="sub"><em>실제 조사와 대조한다면, 보조로는 써 볼 만함</em></p>
+  </div>
+  <div class="speaker">2026. 12. 18. · <span class="name">박동찬</span> · 한국직업능력연구원 (Ph.D in Education)</div>
+  <figure class="qr"><img src="assets/img/qr.svg" alt="발표자료 주소 QR 코드"><figcaption><span>https://dongchan.github.io/</span><span>National_AI_Strategy_Nemotron_Presentation/</span></figcaption></figure>
+</section>
+
+</div>
+<script>
+/* 공개판에는 발표 대본이 없어 노트 창을 쓰지 않는다 */
+addEventListener("keydown", function (e) { if (e.code === "KeyN" && !e.ctrlKey && !e.metaKey && !e.altKey) e.stopImmediatePropagation(); }, true);
+</script>
+<script src="assets/js/deck.js?v=1"></script>
+<script>document.body.classList.remove("notes-on"); dispatchEvent(new Event("resize"));</script>
+</body>
+</html>
