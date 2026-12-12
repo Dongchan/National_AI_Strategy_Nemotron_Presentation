@@ -79,6 +79,19 @@
 /* ===== s08 끝 ===== */
 
 /* ===== s09 시작 ===== */
+.s09 .dg { position: absolute; left: 0; top: 0; }
+.s09 .ov { position: absolute; left: 0; top: 0; width: 1728px; height: 300px; box-sizing: border-box; padding: 20px 36px; }
+.s09 .ov .hd { font-size: 30px; line-height: 40px; color: var(--muted); white-space: nowrap; }
+.s09 .ov .tt { font: 700 42px/54px var(--f-title); color: var(--ink); white-space: nowrap; }
+
+.s09 .ov .tt em { color: var(--ink); }
+.s09 .ov .dm { margin-top: 14px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+.s09 .ov .dm > div { height: 152px; box-sizing: border-box; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--panel); }
+.s09 .ov .r { display: flex; align-items: baseline; justify-content: space-between; height: 46px; }
+.s09 .ov .r b { font: 700 36px/46px var(--f-title); color: var(--ink); }
+.s09 .ov .r span { font-size: 30px; line-height: 46px; color: var(--fg); white-space: nowrap; }
+.s09 .ov .nm { margin-top: 4px; font-size: 30px; font-weight: 700; line-height: 40px; color: var(--ink); white-space: nowrap; }
+.s09 .tot { position: absolute; left: 0; top: 315px; width: 1728px; text-align: center; font-size: 30px; line-height: 40px; color: var(--fg); white-space: nowrap; }
 .s09 .dg .cd { fill: var(--bg); stroke: var(--card-line); stroke-width: 1; filter: drop-shadow(0 1.5px 3px var(--shadow-1)) drop-shadow(0 9px 27px var(--shadow-2)); }
 .s09 .dg .ln.sim { stroke: var(--sim); stroke-width: 3; }
 .s09 .dg .ln.real { stroke: var(--real); stroke-width: 3; }
@@ -304,68 +317,93 @@
 /* ===== s24 끝 ===== */
 
 /* ===== s25 시작 ===== */
+.s25 .lead { position: absolute; left: 0; top: 0; width: 600px; }
+.s25 .lead .hd { font: 700 36px/1.45 var(--f-title); color: var(--ink); }
+.s25 .st { margin-top: 18px; }
+.s25 .st .lb { display: block; font-size: 30px; line-height: 1.45; }
+.s25 .st .num { display: block; font-size: 36px; line-height: 1.2; white-space: nowrap; }
+.s25 .st .num b { font: 700 72px/1.2 var(--f-title); }
+.s25 .st.r .lb, .s25 .st.r .num { color: var(--real); }
+.s25 .st.s .lb, .s25 .st.s .num { color: var(--sim-ink); }
+.s25 .st.s .num b { color: var(--sim); }
+.s25 .len { margin-top: 30px; font-size: 30px; line-height: 1.45; color: var(--fg); white-space: nowrap; }
+.s25 .nt { margin-top: 18px; font-size: 30px; line-height: 1.45; color: var(--muted); }
+.s25 .fig { position: absolute; left: 648px; top: 0; }
+.s25 .chart .nm.hl { font-weight: 700; fill: var(--ink); }
+.s25 .chart .val { font-size: 27px; }
+.s25 .chart .val.s2 { fill: var(--sim-ink); }
+.s25 .pair .bar { transform: scaleX(0); transform-box: fill-box; transform-origin: 0 50%; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.s25 .pair .bar.s2 { transition-delay: .15s; }
+.s25 .pair.shown .bar { transform: none; }
+.s25 .pair .val { opacity: 0; transition: opacity .4s ease .8s; }
+.s25 .pair.shown .val { opacity: 1; }
+.s25 .more { position: absolute; left: 0; top: 616px; font-size: 30px; line-height: 1.45; color: var(--fg); white-space: nowrap; }
+.s25 > .src { bottom: 28px; }
 /* ===== s25 끝 ===== */
 
 /* ===== s26 시작 ===== */
-.s26 .cols { gap: 96px; }
-.s26 .col h3 { font-size: 42px; margin-bottom: 30px; }
-.s26 .col .bullets > li { font-size: 36px; line-height: 1.45; padding: 24px 0; white-space: nowrap; }
-.s26 .col .bullets > li:first-child { padding-top: 0; }
 /* ===== s26 끝 ===== */
 
 /* ===== s27 시작 ===== */
-.s27 .cards { position: absolute; left: 0; top: 120px; width: 1728px; height: 408px; }
-.s27 .card { display: flex; flex-direction: column; padding: 33px 36px 36px; }
-.s27 .card .bullets { margin-top: 21px; }
-
-.s27 .cards > .card[data-at]:not(.shown) { opacity: 1; transform: none; }
-.s27 .cards > .card[data-at] > :not(h3) { transition: opacity .5s; }
-.s27 .cards > .card[data-at]:not(.shown) > :not(h3) { opacity: 0; }
+.s27 .cols { gap: 96px; }
+.s27 .col h3 { font-size: 42px; margin-bottom: 30px; }
+.s27 .col .bullets > li { font-size: 36px; line-height: 1.45; padding: 24px 0; white-space: nowrap; }
+.s27 .col .bullets > li:first-child { padding-top: 0; }
 /* ===== s27 끝 ===== */
 
 /* ===== s28 시작 ===== */
+.s28 .cards { position: absolute; left: 0; top: 120px; width: 1728px; height: 408px; }
+.s28 .card { display: flex; flex-direction: column; padding: 33px 36px 36px; }
+.s28 .card .bullets { margin-top: 21px; }
+
+.s28 .cards > .card[data-at]:not(.shown) { opacity: 1; transform: none; }
+.s28 .cards > .card[data-at] > :not(h3) { transition: opacity .5s; }
+.s28 .cards > .card[data-at]:not(.shown) > :not(h3) { opacity: 0; }
 /* ===== s28 끝 ===== */
 
 /* ===== s29 시작 ===== */
-.s29 .flow { position: absolute; left: 0; right: 0; top: 60px; gap: 54px; }
-.s29 .flow > .node { height: 192px; padding: 0 18px; display: flex; align-items: center; justify-content: center; }
-.s29 .flow .node b { font: 700 42px/1.3 var(--f-title); color: var(--ink); text-align: center; white-space: nowrap; }
-
-.s29 .flow > .node { transition: background .5s ease var(--d, 0s), border-color .5s ease var(--d, 0s); }
-.s29 .flow .node b { transition: color .5s ease var(--d, 0s); }
-.s29 .flow .n2, .s29 .flow .n5 { --d: .08s; }
-.s29 .flow .n3 { --d: .16s; }
-.s29:is([data-step="1"], [data-step="2"]) .flow .n1 { background: var(--sim); border-color: var(--sim); }
-.s29:is([data-step="1"], [data-step="2"]) .flow .n1 b { color: var(--on-accent); }
-.s29:is([data-step="1"], [data-step="2"]) .flow :is(.n2, .n3) { background: color-mix(in srgb, var(--sim) 40%, var(--bg)); border-color: transparent; }
-.s29[data-step="2"] .flow :is(.n4, .n5) { background: var(--real); border-color: var(--real); }
-.s29[data-step="2"] .flow :is(.n4, .n5) b { color: var(--on-accent); }
-
-.s29 .tags p { position: absolute; top: 282px; width: max-content; translate: -50% 0; text-align: center; font-size: 30px; line-height: 1.4; white-space: nowrap; }
-.s29 .tags .sim { color: var(--sim-ink); }
-.s29 .tags .real { color: var(--real); }
-.s29 .tags .t1 { left: 151.2px; } .s29 .tags .t2 { left: 507.6px; } .s29 .tags .t3 { left: 864px; } .s29 .tags .t4 { left: 1220.4px; } .s29 .tags .t5 { left: 1576.8px; }
-
-.s29 .big { position: absolute; left: 0; right: 0; top: 462px; height: 102px; }
-.s29 .big span { position: absolute; left: 0; right: 0; top: 0; text-align: center; font: 700 78px/102px var(--f-title); color: var(--ink); white-space: nowrap; }
-
-.s29 .legend { position: absolute; right: 0; top: 0; display: flex; gap: 36px; font-size: 30px; line-height: 42px; color: var(--muted); white-space: nowrap; }
-.s29 .legend span { display: flex; align-items: center; gap: 12px; }
-.s29 .legend i { display: block; width: 27px; height: 27px; border-radius: 4px; }
-.s29 .legend .real i { background: var(--real); }
-.s29 .legend .sim i { background: var(--sim); }
 /* ===== s29 끝 ===== */
 
 /* ===== s30 시작 ===== */
-.s30 .cards { position: absolute; left: 0; top: 132px; width: 1728px; height: 372px; }
-.s30 .card { display: flex; flex-direction: column; padding: 33px 36px 36px; }
-.s30 .card .bullets { margin-top: 21px; }
-.s30 .card em { font-size: 36px; line-height: 0; }
+.s30 .flow { position: absolute; left: 0; right: 0; top: 60px; gap: 54px; }
+.s30 .flow > .node { height: 192px; padding: 0 18px; display: flex; align-items: center; justify-content: center; }
+.s30 .flow .node b { font: 700 42px/1.3 var(--f-title); color: var(--ink); text-align: center; white-space: nowrap; }
+
+.s30 .flow > .node { transition: background .5s ease var(--d, 0s), border-color .5s ease var(--d, 0s); }
+.s30 .flow .node b { transition: color .5s ease var(--d, 0s); }
+.s30 .flow .n2, .s30 .flow .n5 { --d: .08s; }
+.s30 .flow .n3 { --d: .16s; }
+.s30:is([data-step="1"], [data-step="2"]) .flow .n1 { background: var(--sim); border-color: var(--sim); }
+.s30:is([data-step="1"], [data-step="2"]) .flow .n1 b { color: var(--on-accent); }
+.s30:is([data-step="1"], [data-step="2"]) .flow :is(.n2, .n3) { background: color-mix(in srgb, var(--sim) 40%, var(--bg)); border-color: transparent; }
+.s30[data-step="2"] .flow :is(.n4, .n5) { background: var(--real); border-color: var(--real); }
+.s30[data-step="2"] .flow :is(.n4, .n5) b { color: var(--on-accent); }
+
+.s30 .tags p { position: absolute; top: 282px; width: max-content; translate: -50% 0; text-align: center; font-size: 30px; line-height: 1.4; white-space: nowrap; }
+.s30 .tags .sim { color: var(--sim-ink); }
+.s30 .tags .real { color: var(--real); }
+.s30 .tags .t1 { left: 151.2px; } .s30 .tags .t2 { left: 507.6px; } .s30 .tags .t3 { left: 864px; } .s30 .tags .t4 { left: 1220.4px; } .s30 .tags .t5 { left: 1576.8px; }
+
+.s30 .big { position: absolute; left: 0; right: 0; top: 462px; height: 102px; }
+.s30 .big span { position: absolute; left: 0; right: 0; top: 0; text-align: center; font: 700 78px/102px var(--f-title); color: var(--ink); white-space: nowrap; }
+
+.s30 .legend { position: absolute; right: 0; top: 0; display: flex; gap: 36px; font-size: 30px; line-height: 42px; color: var(--muted); white-space: nowrap; }
+.s30 .legend span { display: flex; align-items: center; gap: 12px; }
+.s30 .legend i { display: block; width: 27px; height: 27px; border-radius: 4px; }
+.s30 .legend .real i { background: var(--real); }
+.s30 .legend .sim i { background: var(--sim); }
 /* ===== s30 끝 ===== */
 
 /* ===== s31 시작 ===== */
-.s31 .qr { bottom: 255px; }
-.s31 .qr figcaption { position: absolute; right: 0; top: 100%; margin-top: 15px; text-align: right; line-height: 1.45; white-space: nowrap; }
-.s31 .qr figcaption span { display: block; }
-.s31.slide { padding-bottom: 132px; }
+.s31 .cards { position: absolute; left: 0; top: 132px; width: 1728px; height: 372px; }
+.s31 .card { display: flex; flex-direction: column; padding: 33px 36px 36px; }
+.s31 .card .bullets { margin-top: 21px; }
+.s31 .card em { font-size: 36px; line-height: 0; }
 /* ===== s31 끝 ===== */
+
+/* ===== s32 시작 ===== */
+.s32 .qr { bottom: 255px; }
+.s32 .qr figcaption { position: absolute; right: 0; top: 100%; margin-top: 15px; text-align: right; line-height: 1.45; white-space: nowrap; }
+.s32 .qr figcaption span { display: block; }
+.s32.slide { padding-bottom: 132px; }
+/* ===== s32 끝 ===== */

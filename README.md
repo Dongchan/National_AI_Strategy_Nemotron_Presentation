@@ -5,7 +5,7 @@ NVIDIA Nemotron-Personas-Korea로 해 본 설문 시뮬레이션
 - 행사: 국가인공지능전략위원회 × 공공AX네트워크 언컨퍼런스 (2026. 12. 18., 스페이스쉐어 서울역3센터)
 - 발표: 박동찬 (한국직업능력연구원, Ph.D in Education)
 - 덱 주소: https://dongchan.github.io/National_AI_Strategy_Nemotron_Presentation/
-- PDF: [`National_AI_Strategy_Nemotron_Presentation.pdf`](National_AI_Strategy_Nemotron_Presentation.pdf) (31쪽. 단계가 있는 장은 마지막 단계의 모습)
+- PDF: [`National_AI_Strategy_Nemotron_Presentation.pdf`](National_AI_Strategy_Nemotron_Presentation.pdf) (32쪽. 단계가 있는 장은 마지막 단계의 모습)
 
 공개 데이터 셋의 가상 인물(페르소나)에게 AI 에이전트가 설문을 시행하고, 같은 설문 문항으로 한 실제 조사와 견준 이야기입니다. 계기, 설계, 실행, 결과, 한계, 활용의 여섯 구간 31장입니다.
 
