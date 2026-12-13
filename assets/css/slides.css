@@ -493,7 +493,7 @@
 
 /* ===== s31 시작 ===== */
 .s31 .row { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 150px 330px minmax(0, 1fr); align-items: baseline; }
-.s31 .r1 { top: 84px; } .s31 .r2 { top: 404px; }
+.s31 .r1 { top: 72px; } .s31 .r2 { top: 392px; }
 .s31 .bn { font: 700 104px/1 var(--f-title); color: var(--accent); }
 .s31 .nm { font: 700 48px/1.3 var(--f-title); color: var(--ink); white-space: nowrap; }
 .s31 .q { font: 700 39px/1.4 var(--f-title); color: var(--ink); white-space: nowrap; }
@@ -501,7 +501,7 @@
 .s31 .q + .d { margin-top: 24px; }
 .s31 .d b { color: var(--ink); }
 .s31 .d .muted { color: var(--muted); }
-.s31 .rl { position: absolute; display: block; left: 0; right: 0; top: 364px; height: 1px; background: var(--rule); }
+.s31 .rl { position: absolute; display: block; left: 0; right: 0; top: 352px; height: 1px; background: var(--rule); }
 /* ===== s31 끝 ===== */
 
 /* ===== s32 시작 ===== */
@@ -511,17 +511,10 @@
 /* ===== s33 시작 ===== */
 .s33.slide { padding-bottom: 132px; }
 .s33 .qa { margin-top: 12px; font: 700 90px/1.25 var(--f-title); color: var(--accent); white-space: nowrap; }
-.s33 .bb { position: relative; display: inline-block; width: 78px; height: 84px; margin-left: 36px; vertical-align: -4px; }
-.s33 .bb::before, .s33 .bb::after { content: ""; position: absolute; background: color-mix(in srgb, var(--accent) 18%, var(--bg)); }
-.s33 .bb::before { left: 0; top: 0; width: 78px; height: 66px; border-radius: var(--radius); }
-.s33 .bb::after { left: 27px; top: 65px; width: 24px; height: 18px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.s33 .bb b { position: relative; z-index: 1; display: block; height: 66px; text-align: center; font: 700 48px/66px var(--f-title); color: var(--accent-ink); }
 .s33 .qr { bottom: 234px; }
 .s33 .qr figcaption { position: absolute; right: 0; top: 100%; margin-top: 15px; text-align: right; line-height: 1.45; white-space: nowrap; }
 .s33 .qr figcaption span { display: block; }
 .s33.on .thanks { animation: s33-in .8s ease .2s both; }
 .s33.on .qa { animation: s33-in .8s ease .8s both; }
-.s33.on .bb { animation: s33-in .8s ease 1.4s both, s33-float 6.4s ease-in-out 2.4s infinite; }
 @keyframes s33-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
-@keyframes s33-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 /* ===== s33 끝 ===== */
