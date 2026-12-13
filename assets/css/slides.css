@@ -490,9 +490,9 @@
 
 .s30 .flow > .node { transition: background .5s ease var(--d, 0s), border-color .5s ease var(--d, 0s); }
 .s30 .flow .n2 { --d: .06s; } .s30 .flow .n3 { --d: .12s; }
-.s30:is([data-step="1"], [data-step="2"]) .flow .n1 { background: color-mix(in srgb, var(--sim) 16%, var(--bg)); border-color: transparent; }
-.s30:is([data-step="1"], [data-step="2"]) .flow :is(.n2, .n3) { background: color-mix(in srgb, var(--sim) 8%, var(--bg)); border-color: transparent; }
-.s30[data-step="2"] .flow .n4 { background: color-mix(in srgb, var(--real) 10%, var(--bg)); border-color: transparent; }
+.s30:is([data-step="1"], [data-step="2"], [data-step="3"]) .flow .n1 { background: color-mix(in srgb, var(--sim) 16%, var(--bg)); border-color: transparent; }
+.s30:is([data-step="1"], [data-step="2"], [data-step="3"]) .flow :is(.n2, .n3) { background: color-mix(in srgb, var(--sim) 8%, var(--bg)); border-color: transparent; }
+.s30:is([data-step="2"], [data-step="3"]) .flow .n4 { background: color-mix(in srgb, var(--real) 10%, var(--bg)); border-color: transparent; }
 
 .s30 .items .it { position: absolute; top: 282px; width: max-content; translate: -50% 0; text-align: center; }
 .s30 .items p { font-size: 30px; line-height: 1.4; white-space: nowrap; }
@@ -501,8 +501,13 @@
 .s30 .items .real { color: var(--real); }
 .s30 .items .t1 { left: 151.2px; } .s30 .items .t2 { left: 507.6px; } .s30 .items .t3 { left: 864px; } .s30 .items .t4 { left: 1220.4px; } .s30 .items .t5 { left: 1576.8px; }
 
-.s30 .big { position: absolute; left: 0; right: 0; top: 504px; height: 102px; }
+.s30 .big { position: absolute; left: 0; right: 0; top: 492px; height: 102px; }
 .s30 .big span { position: absolute; left: 0; right: 0; top: 0; text-align: center; font: 700 78px/102px var(--f-title); color: var(--ink); white-space: nowrap; }
+
+.s30 .ev { position: absolute; left: 0; right: 0; top: 604px; text-align: center; font-size: 36px; line-height: 48px; color: var(--fg); white-space: nowrap; }
+.s30 .ev b { font-weight: 700; }
+.s30 .ev .r { color: var(--real); }
+.s30 .ev .s { color: var(--sim-ink); }
 
 .s30 .legend { position: absolute; right: 0; top: 0; display: flex; gap: 36px; font-size: 30px; line-height: 42px; color: var(--fg); white-space: nowrap; }
 .s30 .legend > span { display: flex; align-items: center; gap: 12px; }

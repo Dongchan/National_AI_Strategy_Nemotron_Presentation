@@ -13,7 +13,7 @@
 <!-- CSS·JS 를 고치면 ?v= 숫자를 올립니다 (python tools/bump.py). 이미 본 사람의 브라우저가 새 파일을 받게 하려는 것 -->
 <link rel="stylesheet" href="assets/css/theme.css?v=2">
 <link rel="stylesheet" href="assets/css/deck.css?v=1">
-<link rel="stylesheet" href="assets/css/slides.css?v=2">
+<link rel="stylesheet" href="assets/css/slides.css?v=3">
 </head>
 <body>
 <!--
@@ -162,8 +162,8 @@
         <text class="t2" x="60" y="470">가상 응답자에게 AI 에이전트가 시행<tspan class="mo" dx="4">(2026년 8월)</tspan></text>
       </g>
 
-      <path class="ln draw keep real" data-at="2" pathLength="1" d="M1314 300V358M1300 344L1314 358L1328 344"/>
-      <g data-at="2" style="--d:.45s">
+      <path class="ln draw keep real" data-at="1" pathLength="1" d="M1314 300V358M1300 344L1314 358L1328 344"/>
+      <g data-at="1" style="--d:.45s">
         <rect class="cd" x="924" y="370" width="780" height="128" rx="15"/>
         <rect class="sw real" x="960" y="394" width="27" height="27" rx="4"/>
         <text class="t" x="1002" y="419">실제 조사</text>
@@ -171,9 +171,9 @@
         <text class="t2" x="960" y="470">사무직 1,398명이 응답<tspan class="mo" dx="4">(2026년 6월)</tspan></text>
       </g>
 
-      <path class="ln draw keep sim" data-at="3" pathLength="1" d="M414 498V534M400 520L414 534L428 520"/>
-      <path class="ln draw keep real" data-at="3" pathLength="1" d="M1314 498V534M1300 520L1314 534L1328 520"/>
-      <g data-at="3" style="--d:.45s">
+      <path class="ln draw keep sim" data-at="2" pathLength="1" d="M414 498V534M400 520L414 534L428 520"/>
+      <path class="ln draw keep real" data-at="2" pathLength="1" d="M1314 498V534M1300 520L1314 534L1328 520"/>
+      <g data-at="2" style="--d:.45s">
         <rect class="node pn" x="324" y="546" width="1080" height="80" rx="12"/>
         <text class="t" x="864" y="599" text-anchor="middle">응답 결과 비교<tspan class="t2" dx="36">문항별 응답 · 요인 사이 관계 · 집단차이</tspan></text>
       </g>
@@ -951,7 +951,7 @@
 </section>
 
 <!-- 30 설문 연구에서 활용해 볼 수 있는 단계 -->
-<section class="slide content s30" data-sec="6" data-steps="2">
+<section class="slide content s30" data-sec="6" data-steps="3">
   <h2>설문 연구에서 활용해 볼 수 있는 단계</h2>
   <p class="key">조건: 실제 조사와 유사하게 나온 영역에 한함</p>
   <div class="body">
@@ -966,16 +966,19 @@
       <div class="it t1"><p class="sim" data-at="1" data-fx="up">가설 탐색</p><p class="sim" data-at="1" data-fx="up" style="--d:.06s">문항의 논리 오류 점검</p></div>
       <div class="it t2"><p class="sim" data-at="1" data-fx="up" style="--d:.12s">문항 사전 점검</p></div>
       <div class="it t3"><p class="sim" data-at="1" data-fx="up" style="--d:.18s">빠진 보기 찾기</p></div>
-      <div class="it t4"><p class="real" data-at="2" data-fx="up">평균과 비율의 수준</p><p class="real" data-at="2" data-fx="up" style="--d:.06s">효과의 크기</p><p class="real" data-at="2" data-fx="up" style="--d:.12s">표본 크기 설계의 근거</p></div>
+      <div class="it t4"><p class="real" data-at="2" data-fx="up">평균과 비율의 수준</p><p class="real" data-at="2" data-fx="up" style="--d:.06s">효과의 크기</p><p class="real" data-at="2" data-fx="up" style="--d:.12s">표본 크기 설계의 근거</p><p class="real" data-at="3" data-fx="up">척도의 신뢰도·타당도</p></div>
       <div class="it t5"><p class="sim" data-at="1" data-fx="up" style="--d:.24s">후속 조사 설계</p><p class="sim" data-at="1" data-fx="up" style="--d:.3s">가상 응답자<br>사후 심층 인터뷰</p><p class="real" data-at="2" data-fx="up" style="--d:.18s">결론은 실제 조사 자료로</p></div>
     </div>
     <div class="legend"><span class="real"><i></i>실제 조사</span><span class="sim"><i></i>시뮬레이션</span></div>
     <div class="big">
       <span data-until="0">어떤 과정에서 활용해 볼 수 있을까?</span>
       <span data-at="1" data-until="1">실제 조사의 앞뒤에서 보조로 활용해 볼 수 있음</span>
-      <span data-at="2">수준과 크기 등 연구 결과는 실제 조사로 산출</span>
+      <span data-at="2" data-until="2">수준과 크기 등 연구 결과는 실제 조사로 산출</span>
+      <span data-at="3" style="--d:.15s">척도의 신뢰도와 타당도 검증은 실제 조사로</span>
     </div>
+    <p class="ev" data-at="3" data-fx="up" style="--d:.3s">AI 리터러시 이해 영역 4문항의 신뢰도: 실제 조사 <b class="r">.755</b>, 시뮬레이션 <b class="s">.870</b></p>
   </div>
+  <p class="src" data-at="3">신뢰도 = Cronbach's α(여러 문항이 한 가지를 일관되게 재는 정도, 일반적 기준 .7 이상)</p>
 </section>
 
 <!-- 31 확장해 볼 수 있는 것: 국제 비교, 행정 -->
