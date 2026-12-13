@@ -5,9 +5,9 @@ NVIDIA Nemotron-Personas-Korea로 해 본 설문 시뮬레이션
 - 행사: 국가인공지능전략위원회 × 공공AX네트워크 언컨퍼런스 (2026. 12. 18., 스페이스쉐어 서울역3센터)
 - 발표: 박동찬 (한국직업능력연구원, Ph.D in Education)
 - 덱 주소: https://dongchan.github.io/National_AI_Strategy_Nemotron_Presentation/
-- PDF: [`National_AI_Strategy_Nemotron_Presentation.pdf`](National_AI_Strategy_Nemotron_Presentation.pdf) (32쪽. 단계가 있는 장은 마지막 단계의 모습)
+- PDF: [`National_AI_Strategy_Nemotron_Presentation.pdf`](National_AI_Strategy_Nemotron_Presentation.pdf) (33쪽. 단계가 있는 장은 마지막 단계의 모습)
 
-공개 데이터 셋의 가상 인물(페르소나)에게 AI 에이전트가 설문을 시행하고, 같은 설문 문항으로 한 실제 조사와 견준 이야기입니다. 계기, 설계, 실행, 결과, 한계, 활용의 여섯 구간 31장입니다.
+공개 데이터 셋의 가상 인물(페르소나)에게 AI 에이전트가 설문을 시행하고, 같은 설문 문항으로 한 실제 조사와 비교한 이야기입니다. 계기, 설계, 실행, 결과, 한계, 활용의 여섯 구간 33장입니다.
 
 ## 보기
 
@@ -30,7 +30,7 @@ NVIDIA Nemotron-Personas-Korea로 해 본 설문 시뮬레이션
 
 ## 덱에 실린 자료의 범위
 
-- 실제 조사와 시뮬레이션을 견준 요약 값과 그래프만 실었습니다. 응답 원자료와 상세 표는 들어 있지 않습니다.
+- 실제 조사와 시뮬레이션을 비교한 요약 값과 그래프만 실었습니다. 응답 원자료와 상세 표는 들어 있지 않습니다.
 - 7번 장의 인물 서술은 공개 데이터 셋 Nemotron-Personas-Korea(NVIDIA, CC BY 4.0)의 합성 인물 한 명을 이름을 빼고 발췌한 것입니다. 실존 인물이 아닙니다.
 - 실행 화면(12 · 13 · 15 · 16번 장)은 발표자의 작업 화면에서 필요한 글자만 옮겨 다시 그린 것입니다.
 - 출처는 [`CREDITS.md`](CREDITS.md) 에 적었습니다.

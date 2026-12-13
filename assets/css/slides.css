@@ -49,18 +49,23 @@
 /* ===== s06 끝 ===== */
 
 /* ===== s07 시작 ===== */
+
 .s07 .nums { position: absolute; left: 0; top: 0; display: flex; gap: 96px; }
-.s07 .n b { display: block; font: 700 60px/1.1 var(--f-title); color: var(--ink); white-space: nowrap; }
+.s07 .n b { display: block; font: 700 60px/1 var(--f-title); color: var(--ink); white-space: nowrap; }
 .s07 .n b small { font-size: 36px; }
 .s07 .n .hl { font-style: normal; color: var(--accent-ink); }
-.s07 .n span { display: block; margin-top: 6px; font-size: 30px; line-height: 1.45; color: var(--muted); white-space: nowrap; }
-.s07 .ex { position: absolute; left: 0; top: 134px; width: 1728px; padding: 21px 42px 9px; }
-.s07 .ex .hd { padding-bottom: 9px; font-size: 30px; line-height: 1.45; color: var(--muted); white-space: nowrap; }
-.s07 .ex .row { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 24px; padding: 10px 0; border-top: 1px solid var(--rule); }
-.s07 .ex .row b { font-size: 30px; line-height: 1.4; color: var(--ink); }
-.s07 .ex .row span { font-size: 30px; line-height: 1.4; color: var(--fg); white-space: nowrap; }
-.s07 .note { position: absolute; left: 0; top: 424px; width: 1728px; font-size: 30px; line-height: 1.4; color: var(--muted); }
-.s07 .gap { position: absolute; left: 0; right: 0; bottom: 8px; padding-top: 15px; border-top: 1px solid var(--rule); font-size: 36px; line-height: 1.45; color: var(--fg); }
+.s07 .n span { display: block; margin-top: 8px; font-size: 30px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+.s07 .ex { position: absolute; left: 0; top: 144px; width: 1728px; padding: 0; overflow: hidden; }
+.s07 .ex .hd { padding: 10px 36px; background: var(--panel); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); font-size: 30px; line-height: 1.45; color: var(--fg); white-space: nowrap; }
+.s07 .ex .hd b { color: var(--ink); }
+.s07 .ex .row { display: grid; grid-template-columns: 132px minmax(0, 1fr); }
+.s07 .ex .row b { display: flex; align-items: center; justify-content: center; background: var(--panel); background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  font-size: 30px; line-height: 1.4; color: var(--ink); }
+.s07 .ex .row span { padding: 14px 36px 14px 30px; font-size: 30px; line-height: 1.4; color: var(--fg); white-space: nowrap; }
+.s07 .ex .row + .row b { border-top: 1px solid var(--bg); }
+.s07 .ex .row + .row span { border-top: 1px solid var(--rule); }
+.s07 .note { position: absolute; left: 0; top: 432px; width: 1728px; font-size: 30px; line-height: 1.4; color: var(--muted); }
+.s07 .gap { position: absolute; left: 0; right: 0; bottom: 4px; font-size: 36px; line-height: 1.45; color: var(--fg); }
 .s07 .gap p { white-space: nowrap; }
 .s07 .gap b { color: var(--ink); }
 .s07 .gap em { color: var(--sim-ink); }
@@ -220,13 +225,17 @@
 /* ===== s14 끝 ===== */
 
 /* ===== s15 시작 ===== */
+.slide.s15.on .ph .in > * { animation: s15-in .6s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.4s + var(--k) * 1.2s + var(--j, 0) * .3s); }
+.s15 .ph .in > :nth-child(2) { --j: 1; }
+.s15 .ph .in > :nth-child(3) { --j: 2; }
+.s15 .ph .in > :nth-child(4) { --j: 3; }
+@keyframes s15-in { from { opacity: 0; transform: translateY(18px); } }
 .s15 .flow { width: 1608px; height: 600px; margin: 0 auto; grid-auto-columns: 480px; gap: 84px; }
 .s15 .flow > .node + .node::before { left: -69px; }
 .s15 .flow > .node.ph { padding: 24px 27px 27px; }
 .s15 .ph .tm { font: 700 54px/1.1 var(--f-title); color: var(--ink); font-variant-numeric: tabular-nums; }
 .s15 .ph .rc { margin-top: 3px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); font-size: 30px; line-height: 1.4; color: var(--muted); }
-.s15 .ph .in { margin-top: 15px; opacity: .22; transition: opacity .6s ease; }
-.s15 .ph .in.shown { opacity: 1; }
+.s15 .ph .in { margin-top: 15px; }
 .s15 .ph p { font-size: 30px; line-height: 1.33; }
 .s15 .ph .msg { color: var(--fg); }
 .s15 .ph .lim { color: var(--warn); }
@@ -239,6 +248,13 @@
 /* ===== s15 끝 ===== */
 
 /* ===== s16 시작 ===== */
+.slide.s16.on :is(.card, .after) { animation: s16-in .6s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--t, 0s); }
+.s16 .c1 { --t: .4s; }
+.s16 .c2 { --t: 1.6s; }
+.s16 :is(.c3, .after) { --t: 3.4s; }
+.slide.s16.on .units > i.on { animation: s16-lit .45s ease both; animation-delay: calc(2.2s + var(--j) * .2s); }
+@keyframes s16-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes s16-lit { from { background: var(--fig-off); } }
 .s16 .cards { position: absolute; left: 0; top: 105px; width: 1728px; height: 504px; }
 .s16 .card { display: flex; flex-direction: column; padding: 33px 36px 36px; }
 .s16 .card .bullets { margin-top: 21px; }
@@ -248,10 +264,12 @@
 /* ===== s16 끝 ===== */
 
 /* ===== s17 시작 ===== */
+.s17 .n .hl { color: var(--accent); }
+.s17 .takeaway .hl { color: var(--accent-ink); }
 .s17 .nums { position: absolute; left: 0; top: 170px; width: 1728px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
 .s17 .n b { display: block; font: 700 78px/1.15 var(--f-title); color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .s17 .n b small { font-size: 39px; font-weight: 700; }
-.s17 .n span { display: block; margin-top: 15px; font-size: 36px; line-height: 1.45; color: var(--fg); }
+.s17 .n > span { display: block; margin-top: 15px; font-size: 36px; line-height: 1.45; color: var(--fg); }
 /* ===== s17 끝 ===== */
 
 /* ===== s18 시작 ===== */
@@ -260,16 +278,18 @@
 /* ===== s19 시작 ===== */
 .s19 .big { position: absolute; left: 0; top: 231px; width: 820px; height: 234px; }
 .s19 .big span { position: absolute; left: 0; top: 0; font: 500 78px/117px var(--f-title); color: var(--fg); white-space: nowrap; }
-.s19 .big em { font-weight: 700; color: var(--fig-on); }
+.s19 .big em { font-weight: 700; color: var(--diff); }
 .s19 .fig { position: absolute; left: 0; top: 0; }
 .s19 .chart .diag { fill: none; stroke: var(--muted); stroke-width: 2.25; stroke-dasharray: 10 9; }
 .s19 .chart .note { fill: var(--muted); }
 .s19 .chart .ttl { font-weight: 700; fill: var(--real); }
 .s19 .chart .ttl.s2 { fill: var(--sim-ink); }
-.s19 .chart .dots circle { fill: var(--fig-on); stroke: var(--bg); stroke-width: 2; opacity: 0;
+.s19 .chart .dots circle { fill: var(--s3); stroke: var(--bg); stroke-width: 2; opacity: 0;
   transition: opacity .35s ease calc(var(--i) * 14ms), fill .6s ease; }
 .s19:is([data-step="1"], [data-step="2"]) .chart .dots circle { opacity: 1; }
-.s19[data-step="2"] .chart .dots .dn { fill: var(--fig-off); }
+.s19[data-step="2"] .chart .dots .up { fill: var(--diff); }
+.s19 .chart .lb { fill: var(--s3); }
+.s19 .chart .lb .b { font-weight: 700; }
 /* ===== s19 끝 ===== */
 
 /* ===== s20 시작 ===== */
@@ -279,7 +299,9 @@
 .s20 .chart .nm.hl { font-weight: 700; fill: var(--ink); }
 .s20 .chart .val { font-size: 36px; }
 .s20 .chart .same { font-size: 36px; fill: var(--fg); }
-.s20 .chart .same .n { font-weight: 700; fill: var(--ink); }
+.s20 .chart .same .n { font-weight: 700; fill: var(--diff-ink); }
+.s20 .chart .bar.d1 { fill: color-mix(in srgb, var(--diff) 40%, var(--bg)); }
+.s20 .chart .bar.d2 { fill: var(--diff); }
 .s20 .chart .same.hl { fill: var(--ink); }
 .s20 .chart .ref { stroke: var(--ink); stroke-width: 2.25; stroke-dasharray: 9 7.5; }
 .s20 .chart .rl { fill: var(--fg); }
@@ -311,6 +333,9 @@
 .s21 .pair .val { opacity: 0; transition: opacity .4s ease .8s; }
 .s21 .pair.shown .val { opacity: 1; }
 .s21 .more { position: absolute; left: 0; top: 600px; font-size: 36px; line-height: 1.45; color: var(--fg); white-space: nowrap; }
+
+.s21 .chart .vd .d { fill: var(--diff-ink); }
+.s21 .more b.d { font-weight: 700; color: var(--diff-ink); }
 .s21 > .src { bottom: 28px; }
 /* ===== s21 끝 ===== */
 
@@ -321,25 +346,21 @@
 .s22 .big em { font-weight: 700; }
 .s22 .big .s em { color: var(--sim); }
 .s22 .big .r em { color: var(--real); }
+.s22 .big b.dd { font-weight: 500; color: var(--diff-ink); }
 .s22 .fig { position: absolute; left: 0; top: 222px; }
 .s22 .chart .ttl { font-weight: 700; fill: var(--ink); }
-.s22 .chart .zone { fill: var(--panel); }
-.s22 .chart .zl { fill: var(--fg); }
-.s22 .chart .zl .b { font-weight: 700; fill: var(--ink); }
-.s22 .chart .lane { stroke: var(--rule); stroke-width: 1.5; }
+.s22 .chart .dl { font-size: 36px; fill: var(--fg); }
+.s22 .chart .hy { fill: var(--fg); }
 .s22 .chart .nm { font-size: 36px; font-weight: 700; }
 .s22 .chart .nm.s1 { fill: var(--real); }
 .s22 .chart .nm.s2, .s22 .chart .val.s2 { fill: var(--sim-ink); }
 .s22 .chart .zero { stroke: var(--ink); stroke-width: 3; }
-.s22 .chart .stem { fill: none; stroke-width: 6; stroke-linecap: butt; }
-.s22 .chart .stem.s1 { stroke: var(--real); }
-.s22 .chart .stem.s2 { stroke: var(--sim); }
-.s22 .chart .dot.s1 { fill: var(--real); }
-.s22 .chart .dot.s2 { fill: var(--sim); }
-.s22 .chart .dot { stroke: var(--bg); stroke-width: 4; }
-.s22 .chart .val.big { font-size: 42px; paint-order: stroke; stroke: var(--bg); stroke-width: 12px; stroke-linejoin: round; }
-.s22 .chart .pt-g .dot { transform: scale(.4); transform-box: fill-box; transform-origin: 50% 50%; transition: transform .45s cubic-bezier(.2, .7, .2, 1.4) var(--d, 0s); }
-.s22 .chart .pt-g.shown .dot { transform: none; }
+.s22 .pb .bar { transform: scaleX(0); transform-box: fill-box; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.s22 .pb .bar.pos { transform-origin: 0 50%; }
+.s22 .pb .bar.neg { transform-origin: 100% 50%; }
+.s22 .pb.shown .bar { transform: none; }
+.s22 .pb .val { opacity: 0; transition: opacity .4s ease .65s; }
+.s22 .pb.shown .val { opacity: 1; }
 /* ===== s22 끝 ===== */
 
 /* ===== s23 시작 ===== */
@@ -364,29 +385,31 @@
 /* ===== s24 끝 ===== */
 
 /* ===== s25 시작 ===== */
-.s25 .lead { position: absolute; left: 0; top: 0; width: 600px; }
-.s25 .lead .hd { font: 700 36px/1.45 var(--f-title); color: var(--ink); }
-.s25 .st { margin-top: 14px; }
-.s25 .st .lb { display: block; font-size: 30px; line-height: 1.45; }
-.s25 .st .num { display: block; font-size: 36px; line-height: 1.2; white-space: nowrap; }
-.s25 .st .num b { font: 700 72px/1.2 var(--f-title); }
-.s25 .st.r .lb, .s25 .st.r .num { color: var(--real); }
-.s25 .st.s .lb, .s25 .st.s .num { color: var(--sim-ink); }
-.s25 .st.s .num b { color: var(--sim); }
-.s25 .len { margin-top: 24px; font-size: 30px; line-height: 1.45; color: var(--fg); white-space: nowrap; }
-.s25 .nt { margin-top: 14px; font-size: 30px; line-height: 1.45; color: var(--muted); }
-.s25 .fig { position: absolute; left: 648px; top: 0; }
-.s25 .chart .gh { font-weight: 700; }
-.s25 .chart .gh.s1 { fill: var(--real); }
-.s25 .chart .gh.s2 { fill: var(--sim-ink); }
-.s25 .chart .note { fill: var(--muted); }
-.s25 .chart .gap { fill: var(--s4); }
-.s25 .chart .pt { stroke: var(--bg); stroke-width: 2; }
-.s25 .chart .val.s2 { fill: var(--sim-ink); }
-.s25 .row { transition-delay: calc(var(--i) * 90ms) !important; }
-.s25 .row .gap { transform: scaleX(0); transform-box: fill-box; transform-origin: 0 50%; transition: transform .7s cubic-bezier(.2, .7, .2, 1) calc(.25s + var(--i) * 90ms); }
-.s25 .row.shown .gap { transform: none; }
-.s25 .more { position: absolute; left: 0; top: 572px; font-size: 30px; line-height: 1.45; color: var(--fg); white-space: nowrap; }
+.s25 .wr { position: absolute; left: 0; top: 0; width: 1728px; box-sizing: border-box; padding: 22px 36px 20px; }
+.s25 .wr .w1 { display: flex; align-items: baseline; column-gap: 72px; white-space: nowrap; }
+.s25 .wr .hd { font: 700 36px/1.3 var(--f-title); color: var(--ink); }
+.s25 .wr .ws { font-size: 36px; line-height: 1.3; }
+.s25 .wr .ws .sm { font-size: 30px; }
+.s25 .wr .ws b { font: 700 42px/1.3 var(--f-title); }
+.s25 .wr .ws b + .sm { margin-left: 4px; }
+.s25 .wr .ws.r { color: var(--real); }
+.s25 .wr .ws.s { color: var(--sim-ink); }
+.s25 .wr .nt { margin-top: 6px; font-size: 30px; line-height: 1.45; color: var(--muted); }
+.s25 .tbs { position: absolute; left: 0; top: 196px; width: 1728px; display: grid; grid-template-columns: 804px 804px; column-gap: 120px; }
+.s25 .tn { font: 700 36px/1.45 var(--f-title); color: var(--ink); white-space: nowrap; }
+.s25 .tb table { width: 804px; margin-top: 8px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.s25 .tb col.ct { width: 434px; }
+.s25 .tb col.cr { width: 170px; }
+.s25 .tb col.cs { width: 200px; }
+.s25 .tb th { font-size: 30px; font-weight: 500; line-height: 1.45; padding: 4px 0 10px; text-align: right; border-bottom: 1px solid var(--rule); }
+.s25 .tb td { font-size: 36px; line-height: 1.3; padding: 17px 0; text-align: right; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.s25 .tb .t { text-align: left; }
+.s25 .tb th.t { color: var(--muted); }
+.s25 .tb td.t { color: var(--fg); }
+.s25 .tb .r { color: var(--real); }
+.s25 .tb .s { color: var(--sim-ink); }
+.s25 .tb td b { font-weight: 700; }
+.s25 .rd { position: absolute; left: 0; top: 582px; font-size: 30px; line-height: 1.45; color: var(--muted); white-space: nowrap; }
 .s25 > .src { bottom: 28px; }
 /* ===== s25 끝 ===== */
 
@@ -409,28 +432,32 @@
 /* ===== s27 끝 ===== */
 
 /* ===== s28 시작 ===== */
-.s28 .pc { position: absolute; left: 0; top: 0; width: 690px; height: 500px; }
+.s28 .pc { position: absolute; left: 0; top: 0; width: 690px; height: 450px; }
 .s28 .pc > * { position: absolute; margin: 0; white-space: nowrap; }
-.s28 .pc .hd { left: 36px; top: 12px; font-size: 30px; line-height: 44px; color: var(--muted); }
+.s28 .pc .hd { left: 36px; top: 4px; font-size: 30px; line-height: 44px; color: var(--muted); }
 .s28 .pc .rl { display: block; left: 36px; right: 36px; height: 1px; background: var(--rule); }
-.s28 .pc .rl1 { top: 66px; } .s28 .pc .rl2 { top: 178px; } .s28 .pc .rl3 { top: 408px; }
+.s28 .pc .rl1 { top: 56px; } .s28 .pc .rl2 { top: 158px; } .s28 .pc .rl3 { top: 357px; }
 .s28 .pc .lb { left: 36px; font: 700 30px/42px var(--f-title); color: var(--ink); }
-.s28 .pc .l1 { top: 78px; } .s28 .pc .l2 { top: 195px; }
+.s28 .pc .l1 { top: 64px; } .s28 .pc .l2 { top: 173px; }
 .s28 .pc .v { left: 156px; font-size: 30px; line-height: 42px; color: var(--fg); }
-.s28 .pc .v1 { top: 78px; } .s28 .pc .v2 { top: 124px; }
-.s28 .pc .slot { left: 144px; right: 36px; height: 60px; padding: 0 18px; border-radius: 9px; background: color-mix(in srgb, var(--fig-off) 50%, var(--bg));
-  font-size: 30px; line-height: 60px; color: var(--muted); }
-.s28 .pc .o1 { top: 186px; } .s28 .pc .o2 { top: 306px; }
-.s28 .pc .inf { left: 162px; top: 252px; font-size: 30px; line-height: 42px; color: var(--fg); }
+.s28 .pc .v1 { top: 64px; } .s28 .pc .v2 { top: 106px; }
+.s28 .pc .slot { left: 144px; right: 36px; height: 56px; padding: 0 18px; border-radius: 9px; background: color-mix(in srgb, var(--fig-off) 50%, var(--bg));
+  font-size: 30px; line-height: 56px; color: var(--muted); }
+.s28 .pc .o1 { top: 166px; } .s28 .pc .o2 { top: 272px; }
+.s28 .pc .inf { left: 162px; top: 226px; font-size: 30px; line-height: 42px; color: var(--fg); }
 .s28 .pc .inf em { color: var(--sim-ink); }
-.s28 .pc .ft { left: 36px; top: 435px; font-size: 30px; line-height: 42px; color: var(--fg); }
+.s28 .pc .ft { left: 36px; top: 385px; font-size: 30px; line-height: 42px; color: var(--fg); }
 .s28 .ar { position: absolute; left: 0; top: 0; pointer-events: none; }
-.s28 .rhd { position: absolute; left: 1000px; right: 0; top: 130px; height: 49px; border-bottom: 1px solid var(--rule); font-size: 30px; line-height: 44px; color: var(--muted); white-space: nowrap; }
+.s28 .rhd { position: absolute; left: 1000px; right: 0; top: 110px; height: 49px; border-bottom: 1px solid var(--rule); font-size: 30px; line-height: 44px; color: var(--muted); white-space: nowrap; }
 .s28 .rs { position: absolute; left: 1000px; right: 0; }
 .s28 .rs .t { font: 700 36px/47px var(--f-title); color: var(--ink); white-space: nowrap; }
 .s28 .rs .n { margin-top: 3px; font-size: 30px; line-height: 40px; color: var(--muted); white-space: nowrap; }
-.s28 .q1 { top: 192px; } .s28 .q2 { top: 312px; } .s28 .q3 { top: 432px; }
-.s28 .last { position: absolute; left: 0; right: 0; top: 584px; padding-top: 18px; border-top: 1px solid var(--rule); font: 700 36px/52px var(--f-title); color: var(--ink); white-space: nowrap; }
+.s28 .q1 { top: 170.5px; } .s28 .q2 { top: 276.5px; } .s28 .q3 { top: 382.5px; }
+
+.s28 .more { position: absolute; left: 0; top: 530px; width: max-content; padding: 0 24px; border-radius: var(--radius-sm); background: var(--panel);
+  font-size: 30px; line-height: 58px; color: var(--fg); white-space: nowrap; }
+.s28 .more b { font-weight: 700; color: var(--ink); }
+.s28 .last { position: absolute; left: 0; right: 0; top: 606px; font: 700 36px/52px var(--f-title); color: var(--ink); white-space: nowrap; }
 /* ===== s28 끝 ===== */
 
 /* ===== s29 시작 ===== */
@@ -452,7 +479,6 @@
 .s30 .items p + p { margin-top: 6px; }
 .s30 .items .sim { color: var(--sim-ink); }
 .s30 .items .real { color: var(--real); }
-.s30 .items .idea, .s30 .legend .idea small { color: color-mix(in srgb, var(--sim-ink) 65%, var(--bg)); }
 .s30 .items .t1 { left: 151.2px; } .s30 .items .t2 { left: 507.6px; } .s30 .items .t3 { left: 864px; } .s30 .items .t4 { left: 1220.4px; } .s30 .items .t5 { left: 1576.8px; }
 
 .s30 .big { position: absolute; left: 0; right: 0; top: 504px; height: 102px; }
@@ -460,22 +486,42 @@
 
 .s30 .legend { position: absolute; right: 0; top: 0; display: flex; gap: 36px; font-size: 30px; line-height: 42px; color: var(--fg); white-space: nowrap; }
 .s30 .legend > span { display: flex; align-items: center; gap: 12px; }
-.s30 .legend small { font-size: inherit; }
 .s30 .legend i { display: block; width: 27px; height: 27px; border-radius: 4px; }
 .s30 .legend .real i { background: var(--real); }
 .s30 .legend .sim i { background: var(--sim); }
 /* ===== s30 끝 ===== */
 
 /* ===== s31 시작 ===== */
-.s31 .cards { position: absolute; left: 0; top: 132px; width: 1728px; height: 372px; }
-.s31 .card { display: flex; flex-direction: column; padding: 33px 36px 36px; }
-.s31 .card .bullets { margin-top: 21px; }
-.s31 .card em { font-size: 36px; line-height: 0; }
+.s31 .row { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 150px 330px minmax(0, 1fr); align-items: baseline; }
+.s31 .r1 { top: 84px; } .s31 .r2 { top: 404px; }
+.s31 .bn { font: 700 104px/1 var(--f-title); color: var(--accent); }
+.s31 .nm { font: 700 48px/1.3 var(--f-title); color: var(--ink); white-space: nowrap; }
+.s31 .q { font: 700 39px/1.4 var(--f-title); color: var(--ink); white-space: nowrap; }
+.s31 .d { margin-top: 12px; font-size: 36px; line-height: 1.45; color: var(--fg); white-space: nowrap; }
+.s31 .q + .d { margin-top: 24px; }
+.s31 .d b { color: var(--ink); }
+.s31 .d .muted { color: var(--muted); }
+.s31 .rl { position: absolute; display: block; left: 0; right: 0; top: 364px; height: 1px; background: var(--rule); }
 /* ===== s31 끝 ===== */
 
 /* ===== s32 시작 ===== */
-.s32 .qr { bottom: 255px; }
-.s32 .qr figcaption { position: absolute; right: 0; top: 100%; margin-top: 15px; text-align: right; line-height: 1.45; white-space: nowrap; }
-.s32 .qr figcaption span { display: block; }
-.s32.slide { padding-bottom: 132px; }
+.s32.slide { padding-bottom: 175.5px; }
 /* ===== s32 끝 ===== */
+
+/* ===== s33 시작 ===== */
+.s33.slide { padding-bottom: 132px; }
+.s33 .qa { margin-top: 12px; font: 700 90px/1.25 var(--f-title); color: var(--accent); white-space: nowrap; }
+.s33 .bb { position: relative; display: inline-block; width: 78px; height: 84px; margin-left: 36px; vertical-align: -4px; }
+.s33 .bb::before, .s33 .bb::after { content: ""; position: absolute; background: color-mix(in srgb, var(--accent) 18%, var(--bg)); }
+.s33 .bb::before { left: 0; top: 0; width: 78px; height: 66px; border-radius: var(--radius); }
+.s33 .bb::after { left: 27px; top: 65px; width: 24px; height: 18px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.s33 .bb b { position: relative; z-index: 1; display: block; height: 66px; text-align: center; font: 700 48px/66px var(--f-title); color: var(--accent-ink); }
+.s33 .qr { bottom: 234px; }
+.s33 .qr figcaption { position: absolute; right: 0; top: 100%; margin-top: 15px; text-align: right; line-height: 1.45; white-space: nowrap; }
+.s33 .qr figcaption span { display: block; }
+.s33.on .thanks { animation: s33-in .8s ease .2s both; }
+.s33.on .qa { animation: s33-in .8s ease .8s both; }
+.s33.on .bb { animation: s33-in .8s ease 1.4s both, s33-float 6.4s ease-in-out 2.4s infinite; }
+@keyframes s33-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes s33-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+/* ===== s33 끝 ===== */
