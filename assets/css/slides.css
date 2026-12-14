@@ -285,22 +285,17 @@
 .s19 .chart .ttl { font-weight: 700; fill: var(--real); }
 .s19 .chart .ttl.s2 { fill: var(--sim-ink); }
 
-.s19 .chart .dots circle { fill: var(--s3); stroke: var(--bg); stroke-width: 2; opacity: 0; transition: fill .6s ease; }
-.s19 .chart .dots.shown circle { opacity: 1; }
-.s19 .chart .dots.shown.now circle { animation: s19-rise 2.1s linear calc(var(--i) * 5ms) both; }
-@keyframes s19-rise {
-  0% { opacity: 0; transform: translateY(var(--dy)); }
-  19% { opacity: 1; transform: translateY(var(--dy)); }
-  43% { opacity: 1; transform: translateY(var(--dy)); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
-  100% { opacity: 1; transform: none; }
-}
+.s19 .chart .dots circle { fill: var(--s3); stroke: var(--bg); stroke-width: 2; transition: fill .6s ease; }
+
+.s19 .chart .rg.r1 { fill: var(--real); }
+.s19 .chart .rg.r2 { fill: var(--sim-ink); }
+
+@media print { .s19 .chart .rg.gone { display: none; } }
 .s19[data-step="2"] .chart .dots .up { fill: var(--diff); }
 
 .s19 .chart .tr { stroke-width: 3; stroke-linecap: round; }
 .s19 .chart .tr.up { stroke: color-mix(in srgb, var(--diff) 50%, var(--bg)); }
 .s19 .chart .tr.dn { stroke: color-mix(in srgb, var(--s3) 35%, var(--bg)); }
-.s19 .chart .lb { fill: var(--s3); }
-.s19 .chart .lb .b { font-weight: 700; }
 /* ===== s19 끝 ===== */
 
 /* ===== s20 시작 ===== */
