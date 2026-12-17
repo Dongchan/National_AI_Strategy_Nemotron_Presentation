@@ -312,8 +312,7 @@
 .s20 .chart .ref { stroke: var(--ink); stroke-width: 2.25; stroke-dasharray: 9 7.5; }
 .s20 .chart .rl { fill: var(--fg); }
 .s20 .sd { position: absolute; left: 0; top: 560px; font-size: 36px; line-height: 1.45; color: var(--fg); white-space: nowrap; }
-.s20 .sd b.r { color: var(--real); }
-.s20 .sd b.s { color: var(--sim-ink); }
+.s20 .sd b.n { color: var(--diff-ink); }
 .s20 > .src { bottom: 28px; }
 /* ===== s20 끝 ===== */
 
@@ -468,11 +467,12 @@
 .s28 .rs .t { font: 700 36px/47px var(--f-title); color: var(--ink); white-space: nowrap; }
 .s28 .rs .n { margin-top: 3px; font-size: 30px; line-height: 40px; color: var(--muted); white-space: nowrap; }
 .s28 .q1 { top: 170.5px; } .s28 .q2 { top: 276.5px; } .s28 .q3 { top: 382.5px; }
+.s28 .q3 .n { line-height: 36px; }
 
-.s28 .more { position: absolute; left: 0; top: 530px; width: max-content; padding: 0 24px; border-radius: var(--radius-sm); background: var(--panel);
-  font-size: 30px; line-height: 58px; color: var(--fg); white-space: nowrap; }
+.s28 .more { position: absolute; left: 0; top: 558px; width: max-content; padding: 0 24px; border-radius: var(--radius-sm); background: var(--panel);
+  font-size: 30px; line-height: 54px; color: var(--fg); white-space: nowrap; }
 .s28 .more b { font-weight: 700; color: var(--ink); }
-.s28 .last { position: absolute; left: 0; right: 0; top: 606px; font: 700 36px/52px var(--f-title); color: var(--ink); white-space: nowrap; }
+.s28 .last { position: absolute; left: 0; right: 0; top: 628px; font: 700 36px/46px var(--f-title);    color: var(--ink); white-space: nowrap; }
 /* ===== s28 끝 ===== */
 
 /* ===== s29 시작 ===== */

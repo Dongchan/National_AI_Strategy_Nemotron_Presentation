@@ -13,7 +13,7 @@
 <!-- CSS·JS 를 고치면 ?v= 숫자를 올립니다 (python tools/bump.py). 이미 본 사람의 브라우저가 새 파일을 받게 하려는 것 -->
 <link rel="stylesheet" href="assets/css/theme.css?v=2">
 <link rel="stylesheet" href="assets/css/deck.css?v=1">
-<link rel="stylesheet" href="assets/css/slides.css?v=4">
+<link rel="stylesheet" href="assets/css/slides.css?v=5">
 </head>
 <body>
 <!--
@@ -606,7 +606,7 @@
   <div class="body">
     <div class="fig">
 
-<svg class="chart" viewBox="0 0 1728 486" width="1728" height="486" role="img" aria-label="영역별 두 자료의 점수 차이(효과 크기)와 사실상 같은 문항 수. B 리터러시·인식 .25, 23개 중 8개. C 사용 실태·효과·변화 .51, 22개 중 2개. D 불안·격차 인식 .56, 8개 중 1개. E 조직 환경 .71, 12개 중 0개. 65문항 평균 .46">
+<svg class="chart" viewBox="0 0 1728 486" width="1728" height="486" role="img" aria-label="영역별 두 자료의 점수 차이(효과 크기)와 사실상 같은 문항 수. B 리터러시·인식 .25, 23개 중 8개. C 사용 실태·효과·변화 .51, 22개 중 2개. D 불안·격차 인식 .56, 8개 중 1개. E 조직 환경 .71, 12개 중 0개. 65문항 평균 .46, 통상 기준으로 중간 정도">
 <text class="hd" x="400" y="30">두 자료의 점수 차이(효과 크기)</text>
 <text class="hd" x="1728" y="30" text-anchor="end">사실상 같은 문항</text>
 <line class="axis" x1="400" y1="61" x2="400" y2="405"/>
@@ -628,13 +628,13 @@
 <text class="same hl" x="1728" y="375" text-anchor="end">12개 중 <tspan class="n">0개</tspan></text>
 <line class="ref" x1="998.0" y1="61" x2="998.0" y2="405"/>
 <text class="rl" x="998.0" y="441" text-anchor="middle">65문항 평균 .46</text>
-<text class="rl" x="998.0" y="479" text-anchor="middle">(표준편차의 절반쯤)</text>
+<text class="rl" x="998.0" y="479" text-anchor="middle">(통상 기준으로 중간 정도)</text>
 </svg>
 
     </div>
-    <p class="sd" data-at="1" data-fx="up">가상 응답자는 서로 더 비슷하게 답함: 응답이 흩어진 정도(표준편차) 실제 조사 <b class="r">.79</b>, 시뮬레이션 <b class="s">.60</b></p>
+    <p class="sd" data-at="1" data-fx="up">가상 응답자는 서로 더 비슷하게 답함: 65문항 중 <b class="n">62개</b>에서 응답이 흩어진 정도(표준편차)가 더 작음</p>
   </div>
-  <p class="src">효과 크기 = 두 자료의 평균 차이를 표준편차로 나눈 값(문항별 절댓값의 평균)<br>사실상 같은 문항 = 효과 크기가 .2보다 작다고 통계적으로 확인된 문항 · 표준편차는 65문항의 중앙값</p>
+  <p class="src">효과 크기 = 두 자료의 평균 차이를 표준편차로 나눈 값(문항별 절댓값의 평균)<br>사실상 같은 문항 = 효과 크기가 .2보다 작다고 통계적으로 확인된 문항</p>
 </section>
 
 <!-- 21 요인 사이 관계의 방향은 대체로 일치 -->
@@ -935,7 +935,7 @@
     <p class="rhd" data-at="1">그래서 나타난 것</p>
     <div class="rs q1" data-at="1" data-fx="left" style="--d:.5s"><p class="t">조직 환경 영역의 차이가 가장 큼</p><p class="n">효과 크기 .71, 사실상 같은 문항 0개</p></div>
     <div class="rs q2" data-at="2" data-fx="left" style="--d:.5s"><p class="t">흔히 예상하는 쪽으로 응답</p><p class="n">AI 불안, 연령별 보안·윤리 인식</p></div>
-    <div class="rs q3" data-at="3" data-fx="left" style="--d:.5s"><p class="t">응답이 지나치게 고름</p><p class="n">표준편차 .79 대 .60, 시뮬레이션에서 유의한 590쌍 중<br>276쌍은 실제 조사에서 확인되지 않음</p></div>
+    <div class="rs q3" data-at="3" data-fx="left" style="--d:.5s"><p class="t">응답이 지나치게 고름</p><p class="n">65문항 중 62개에서 표준편차가 더 작음,<br>시뮬레이션에서 유의한 590쌍 중 276쌍은<br>실제 조사에서 확인되지 않음</p></div>
     <p class="more" data-at="3" data-fx="up" style="--d:.7s"><b>더 생각해 볼 것</b> · 언어모델의 학습 시점(Knowledge cutoff) 이후 달라진 AI 활용 모습은 반영되지 않았을 수 있음</p>
     <p class="last" data-at="3" data-fx="up" style="--d:.9s">어디가 맞고 어디가 다른지는 실제 조사와 대조해야 알 수 있음</p>
   </div>
